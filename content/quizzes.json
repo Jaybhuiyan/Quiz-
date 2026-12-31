@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "eng-12",
+    "topic": "English · Grades 1–8",
+    "title": "Sentence Stars",
+    "level": "Grades 1–2",
+    "summary": "Build confidence with words, sentences, and punctuation.",
+    "questions": [
+      {
+        "prompt": "Which word names a person, place, or thing?",
+        "choices": [
+          "Noun",
+          "Verb",
+          "Number",
+          "Color"
+        ],
+        "answer": 0,
+        "explanation": "A noun names a person, place, thing, or idea."
+      },
+      {
+        "prompt": "Which mark usually ends a question?",
+        "choices": [
+          "Period (.)",
+          "Question mark (?)",
+          "Comma (,)",
+          "Apostrophe (’)"
+        ],
+        "answer": 1,
+        "explanation": "A question mark goes at the end of a direct question."
+      },
+      {
+        "prompt": "What is the plural of “fox”?",
+        "choices": [
+          "Foxs",
+          "Foxes",
+          "Foxies",
+          "Fox"
+        ],
+        "answer": 1,
+        "explanation": "For many words ending in x, add -es: foxes."
+      }
+    ]
+  },
+  {
+    "id": "eng-35",
+    "topic": "English · Grades 1–8",
+    "title": "Reading Detectives",
+    "level": "Grades 3–5",
+    "summary": "Spot the clues that make a sentence and story clear.",
+    "questions": [
+      {
+        "prompt": "In “The puppy chased the ball,” which word is the action?",
+        "choices": [
+          "Puppy",
+          "Chased",
+          "The",
+          "Ball"
+        ],
+        "answer": 1,
+        "explanation": "“Chased” is the verb that tells what the puppy did."
+      },
+      {
+        "prompt": "What is the opposite of “early”?",
+        "choices": [
+          "Soon",
+          "First",
+          "Late",
+          "Quickly"
+        ],
+        "answer": 2,
+        "explanation": "“Late” is the opposite of “early.”"
+      },
+      {
+        "prompt": "What does a story’s main idea tell you?",
+        "choices": [
+          "Its most important point",
+          "The longest word",
+          "The page number",
+          "The last letter"
+        ],
+        "answer": 0,
+        "explanation": "The main idea is the central point or message."
+      }
+    ]
+  },
+  {
+    "id": "eng-68",
+    "topic": "English · Grades 1–8",
+    "title": "Grammar Quest",
+    "level": "Grades 6–8",
+    "summary": "Explore clauses, comparisons, and clear writing.",
+    "questions": [
+      {
+        "prompt": "Which is a complete sentence?",
+        "choices": [
+          "After the rain stopped.",
+          "The team cheered loudly.",
+          "Because we hurried.",
+          "When the bell rang."
+        ],
+        "answer": 1,
+        "explanation": "It has a subject and verb and expresses a complete thought."
+      },
+      {
+        "prompt": "Which word is a comparative adjective?",
+        "choices": [
+          "Bright",
+          "Brightly",
+          "Brighter",
+          "Brightness"
+        ],
+        "answer": 2,
+        "explanation": "“Brighter” compares two things."
+      },
+      {
+        "prompt": "Which group of words is a dependent clause?",
+        "choices": [
+          "The lights went out",
+          "Our class finished",
+          "Because the lights went out",
+          "A very quiet room"
+        ],
+        "answer": 2,
+        "explanation": "“Because” makes the clause depend on another clause to complete its thought."
+      }
+    ]
+  },
+  {
+    "id": "math-12",
+    "topic": "Math · Grades 1–8",
+    "title": "Number Sprouts",
+    "level": "Grades 1–2",
+    "summary": "Practice friendly addition, subtraction, and groups.",
+    "questions": [
+      {
+        "prompt": "What is 8 + 5?",
+        "choices": [
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "answer": 1,
+        "explanation": "Eight plus five equals thirteen."
+      },
+      {
+        "prompt": "What is 14 − 6?",
+        "choices": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "answer": 2,
+        "explanation": "Fourteen take away six leaves eight."
+      },
+      {
+        "prompt": "There are 3 bags with 2 apples in each. How many apples?",
+        "choices": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "answer": 1,
+        "explanation": "Three groups of two make 3 × 2 = 6 apples."
+      }
+    ]
+  },
+  {
+    "id": "math-35",
+    "topic": "Math · Grades 1–8",
+    "title": "Fraction Builders",
+    "level": "Grades 3–5",
+    "summary": "Make sense of fractions, multiplication, and shapes.",
+    "questions": [
+      {
+        "prompt": "Which fraction is equal to one half?",
+        "choices": [
+          "1/3",
+          "2/4",
+          "3/5",
+          "2/3"
+        ],
+        "answer": 1,
+        "explanation": "Two quarters simplify to one half."
+      },
+      {
+        "prompt": "A rectangle is 5 units long and 3 units wide. What is its area?",
+        "choices": [
+          "8 square units",
+          "15 square units",
+          "16 units",
+          "30 units"
+        ],
+        "answer": 1,
+        "explanation": "Area is length × width: 5 × 3 = 15 square units."
+      },
+      {
+        "prompt": "What is 3/4 of 20?",
+        "choices": [
+          "12",
+          "15",
+          "16",
+          "18"
+        ],
+        "answer": 1,
+        "explanation": "One quarter of 20 is 5, so three quarters is 15."
+      }
+    ]
+  },
+  {
+    "id": "math-68",
+    "topic": "Math · Grades 1–8",
+    "title": "Algebra Explorers",
+    "level": "Grades 6–8",
+    "summary": "Solve simple equations and reason about numbers.",
+    "questions": [
+      {
+        "prompt": "If x + 7 = 15, what is x?",
+        "choices": [
+          "7",
+          "8",
+          "9",
+          "22"
+        ],
+        "answer": 1,
+        "explanation": "Subtract 7 from both sides: x = 8."
+      },
+      {
+        "prompt": "What is 25% of 80?",
+        "choices": [
+          "10",
+          "15",
+          "20",
+          "25"
+        ],
+        "answer": 2,
+        "explanation": "25% is one quarter; one quarter of 80 is 20."
+      },
+      {
+        "prompt": "What is the mean of 4, 6, and 8?",
+        "choices": [
+          "5",
+          "6",
+          "7",
+          "18"
+        ],
+        "answer": 1,
+        "explanation": "The mean is (4 + 6 + 8) ÷ 3 = 6."
+      }
+    ]
+  },
+  {
+    "id": "can-1",
+    "topic": "Canadian History",
+    "title": "Canada Takes Shape",
+    "level": "All ages",
+    "summary": "Meet key dates and ideas in Canadian Confederation.",
+    "questions": [
+      {
+        "prompt": "In which year did Confederation create the Dominion of Canada?",
+        "choices": [
+          "1763",
+          "1812",
+          "1867",
+          "1905"
+        ],
+        "answer": 2,
+        "explanation": "Confederation took effect on July 1, 1867."
+      },
+      {
+        "prompt": "Who was Canada’s first prime minister?",
+        "choices": [
+          "John A. Macdonald",
+          "Wilfrid Laurier",
+          "Lester B. Pearson",
+          "Pierre Trudeau"
+        ],
+        "answer": 0,
+        "explanation": "John A. Macdonald became Canada’s first prime minister in 1867."
+      },
+      {
+        "prompt": "Which day is Canada Day?",
+        "choices": [
+          "May 24",
+          "July 1",
+          "September 1",
+          "November 11"
+        ],
+        "answer": 1,
+        "explanation": "Canada Day is celebrated on July 1."
+      }
+    ]
+  },
+  {
+    "id": "can-2",
+    "topic": "Canadian History",
+    "title": "Places & Peoples",
+    "level": "All ages",
+    "summary": "Explore Canada’s regions and diverse histories.",
+    "questions": [
+      {
+        "prompt": "What is Canada’s capital city?",
+        "choices": [
+          "Toronto",
+          "Vancouver",
+          "Ottawa",
+          "Montreal"
+        ],
+        "answer": 2,
+        "explanation": "Ottawa is Canada’s capital."
+      },
+      {
+        "prompt": "How many provinces does Canada have?",
+        "choices": [
+          "8",
+          "10",
+          "12",
+          "13"
+        ],
+        "answer": 1,
+        "explanation": "Canada has 10 provinces and 3 territories."
+      },
+      {
+        "prompt": "Which statement about Indigenous peoples in Canada is accurate?",
+        "choices": [
+          "Their histories began after Confederation.",
+          "First Nations, Inuit, and Métis peoples have distinct histories and cultures.",
+          "All Indigenous communities share one language.",
+          "They live only in northern Canada."
+        ],
+        "answer": 1,
+        "explanation": "First Nations, Inuit, and Métis are distinct peoples with diverse communities and histories."
+      }
+    ]
+  },
+  {
+    "id": "can-3",
+    "topic": "Canadian History",
+    "title": "Canada Through Time",
+    "level": "All ages",
+    "summary": "Connect important milestones with their place in history.",
+    "questions": [
+      {
+        "prompt": "Which territory was created in 1999?",
+        "choices": [
+          "Yukon",
+          "Nunavut",
+          "Northwest Territories",
+          "Labrador"
+        ],
+        "answer": 1,
+        "explanation": "Nunavut became a territory on April 1, 1999."
+      },
+      {
+        "prompt": "What happened in 1982?",
+        "choices": [
+          "Canada patriated its Constitution.",
+          "Confederation began.",
+          "Nunavut became a territory.",
+          "The first Canadian railway opened."
+        ],
+        "answer": 0,
+        "explanation": "The Constitution Act, 1982 patriated the Constitution and added the Charter of Rights and Freedoms."
+      },
+      {
+        "prompt": "Which city is the capital of Nunavut?",
+        "choices": [
+          "Iqaluit",
+          "Whitehorse",
+          "Yellowknife",
+          "Regina"
+        ],
+        "answer": 0,
+        "explanation": "Iqaluit is the capital of Nunavut."
+      }
+    ]
+  },
+  {
+    "id": "us-1",
+    "topic": "US History",
+    "title": "A New Nation",
+    "level": "All ages",
+    "summary": "Discover the founding of the United States.",
+    "questions": [
+      {
+        "prompt": "In which year was the Declaration of Independence adopted?",
+        "choices": [
+          "1492",
+          "1776",
+          "1787",
+          "1865"
+        ],
+        "answer": 1,
+        "explanation": "The Continental Congress adopted it on July 4, 1776."
+      },
+      {
+        "prompt": "Who was the first president of the United States?",
+        "choices": [
+          "Thomas Jefferson",
+          "Abraham Lincoln",
+          "George Washington",
+          "John Adams"
+        ],
+        "answer": 2,
+        "explanation": "George Washington served as the first U.S. president."
+      },
+      {
+        "prompt": "How many original colonies declared independence?",
+        "choices": [
+          "10",
+          "12",
+          "13",
+          "15"
+        ],
+        "answer": 2,
+        "explanation": "The thirteen colonies declared independence from Great Britain."
+      }
+    ]
+  },
+  {
+    "id": "us-2",
+    "topic": "US History",
+    "title": "Building the Republic",
+    "level": "All ages",
+    "summary": "Learn about the Constitution and the country’s growth.",
+    "questions": [
+      {
+        "prompt": "In which year was the U.S. Constitution signed?",
+        "choices": [
+          "1776",
+          "1787",
+          "1803",
+          "1812"
+        ],
+        "answer": 1,
+        "explanation": "Delegates signed the Constitution in 1787."
+      },
+      {
+        "prompt": "How many states are in the United States today?",
+        "choices": [
+          "48",
+          "50",
+          "52",
+          "53"
+        ],
+        "answer": 1,
+        "explanation": "The United States has 50 states."
+      },
+      {
+        "prompt": "Which purchase added a large area to the United States in 1803?",
+        "choices": [
+          "Alaska Purchase",
+          "Louisiana Purchase",
+          "Gadsden Purchase",
+          "Florida Purchase"
+        ],
+        "answer": 1,
+        "explanation": "The Louisiana Purchase was made from France in 1803."
+      }
+    ]
+  },
+  {
+    "id": "us-3",
+    "topic": "US History",
+    "title": "Rights & Milestones",
+    "level": "All ages",
+    "summary": "Review major changes in U.S. rights and history.",
+    "questions": [
+      {
+        "prompt": "Which amendment abolished slavery in the United States?",
+        "choices": [
+          "10th",
+          "13th",
+          "15th",
+          "19th"
+        ],
+        "answer": 1,
+        "explanation": "The 13th Amendment abolished slavery, except as punishment for a crime."
+      },
+      {
+        "prompt": "In what year did the Civil Rights Act prohibit discrimination in public places and employment?",
+        "choices": [
+          "1865",
+          "1920",
+          "1964",
+          "1974"
+        ],
+        "answer": 2,
+        "explanation": "The Civil Rights Act of 1964 prohibited discrimination in several areas."
+      },
+      {
+        "prompt": "In which year did Apollo 11 first land people on the Moon?",
+        "choices": [
+          "1957",
+          "1961",
+          "1969",
+          "1972"
+        ],
+        "answer": 2,
+        "explanation": "Apollo 11 landed on the Moon in July 1969."
+      }
+    ]
+  },
+  {
+    "id": "fr-1",
+    "topic": "French Basics",
+    "title": "Bonjour, French!",
+    "level": "Beginner",
+    "summary": "Try useful French greetings and polite words.",
+    "questions": [
+      {
+        "prompt": "What does “bonjour” usually mean?",
+        "choices": [
+          "Hello / good day",
+          "Good night",
+          "Please sit",
+          "See you soon"
+        ],
+        "answer": 0,
+        "explanation": "“Bonjour” is a common greeting meaning hello or good day."
+      },
+      {
+        "prompt": "What does “merci” mean?",
+        "choices": [
+          "Please",
+          "Thank you",
+          "Goodbye",
+          "Excuse me"
+        ],
+        "answer": 1,
+        "explanation": "“Merci” means thank you."
+      },
+      {
+        "prompt": "Which phrase means “goodbye”?",
+        "choices": [
+          "S’il vous plaît",
+          "Au revoir",
+          "Bonjour",
+          "Merci"
+        ],
+        "answer": 1,
+        "explanation": "“Au revoir” is a common way to say goodbye."
+      }
+    ]
+  },
+  {
+    "id": "fr-2",
+    "topic": "French Basics",
+    "title": "French Number Garden",
+    "level": "Beginner",
+    "summary": "Count from one to three in French.",
+    "questions": [
+      {
+        "prompt": "What is “one” in French?",
+        "choices": [
+          "Un",
+          "Deux",
+          "Trois",
+          "Quatre"
+        ],
+        "answer": 0,
+        "explanation": "“Un” is the masculine form for one; “une” is feminine."
+      },
+      {
+        "prompt": "What is “two” in French?",
+        "choices": [
+          "Un",
+          "Deux",
+          "Trois",
+          "Cinq"
+        ],
+        "answer": 1,
+        "explanation": "“Deux” means two."
+      },
+      {
+        "prompt": "What is “three” in French?",
+        "choices": [
+          "Deux",
+          "Quatre",
+          "Trois",
+          "Six"
+        ],
+        "answer": 2,
+        "explanation": "“Trois” means three."
+      }
+    ]
+  },
+  {
+    "id": "fr-3",
+    "topic": "French Basics",
+    "title": "Colorful French",
+    "level": "Beginner",
+    "summary": "Match a few French color words.",
+    "questions": [
+      {
+        "prompt": "What does “rouge” mean?",
+        "choices": [
+          "Blue",
+          "Red",
+          "Green",
+          "Yellow"
+        ],
+        "answer": 1,
+        "explanation": "“Rouge” means red."
+      },
+      {
+        "prompt": "What does “bleu” mean?",
+        "choices": [
+          "Blue",
+          "Black",
+          "White",
+          "Pink"
+        ],
+        "answer": 0,
+        "explanation": "“Bleu” means blue."
+      },
+      {
+        "prompt": "What does “vert” mean?",
+        "choices": [
+          "Purple",
+          "Orange",
+          "Green",
+          "Brown"
+        ],
+        "answer": 2,
+        "explanation": "“Vert” means green."
+      }
+    ]
+  },
+  {
+    "id": "es-1",
+    "topic": "Spanish Basics",
+    "title": "Hola, Spanish!",
+    "level": "Beginner",
+    "summary": "Practice everyday Spanish greetings and manners.",
+    "questions": [
+      {
+        "prompt": "What does “hola” mean?",
+        "choices": [
+          "Hello",
+          "Thank you",
+          "Goodbye",
+          "Please"
+        ],
+        "answer": 0,
+        "explanation": "“Hola” means hello."
+      },
+      {
+        "prompt": "What does “gracias” mean?",
+        "choices": [
+          "Good morning",
+          "Thank you",
+          "Excuse me",
+          "Welcome"
+        ],
+        "answer": 1,
+        "explanation": "“Gracias” means thank you."
+      },
+      {
+        "prompt": "Which phrase commonly means “goodbye”?",
+        "choices": [
+          "Por favor",
+          "Lo siento",
+          "Adiós",
+          "Buenos días"
+        ],
+        "answer": 2,
+        "explanation": "“Adiós” is a common way to say goodbye."
+      }
+    ]
+  },
+  {
+    "id": "es-2",
+    "topic": "Spanish Basics",
+    "title": "Spanish Number Trail",
+    "level": "Beginner",
+    "summary": "Count and recognize Spanish numbers.",
+    "questions": [
+      {
+        "prompt": "What is “one” in Spanish?",
+        "choices": [
+          "Uno",
+          "Dos",
+          "Tres",
+          "Cuatro"
+        ],
+        "answer": 0,
+        "explanation": "“Uno” means one."
+      },
+      {
+        "prompt": "What is “two” in Spanish?",
+        "choices": [
+          "Uno",
+          "Dos",
+          "Cinco",
+          "Seis"
+        ],
+        "answer": 1,
+        "explanation": "“Dos” means two."
+      },
+      {
+        "prompt": "What is “three” in Spanish?",
+        "choices": [
+          "Cuatro",
+          "Cinco",
+          "Tres",
+          "Siete"
+        ],
+        "answer": 2,
+        "explanation": "“Tres” means three."
+      }
+    ]
+  },
+  {
+    "id": "es-3",
+    "topic": "Spanish Basics",
+    "title": "Spanish Color Quest",
+    "level": "Beginner",
+    "summary": "Learn common Spanish color words.",
+    "questions": [
+      {
+        "prompt": "What does “rojo” mean?",
+        "choices": [
+          "Red",
+          "Blue",
+          "Green",
+          "Yellow"
+        ],
+        "answer": 0,
+        "explanation": "“Rojo” means red."
+      },
+      {
+        "prompt": "What does “azul” mean?",
+        "choices": [
+          "Orange",
+          "Blue",
+          "Black",
+          "White"
+        ],
+        "answer": 1,
+        "explanation": "“Azul” means blue."
+      },
+      {
+        "prompt": "What does “verde” mean?",
+        "choices": [
+          "Purple",
+          "Brown",
+          "Green",
+          "Gray"
+        ],
+        "answer": 2,
+        "explanation": "“Verde” means green."
+      }
+    ]
+  },
+  {
+    "id": "linc-1",
+    "topic": "ESL · TEFL · LINC",
+    "title": "Everyday English",
+    "level": "Beginner",
+    "summary": "Use simple English for everyday situations.",
+    "questions": [
+      {
+        "prompt": "Choose the correct sentence.",
+        "choices": [
+          "She walk to class.",
+          "She walks to class.",
+          "She walking class.",
+          "She are walk to class."
+        ],
+        "answer": 1,
+        "explanation": "With “she” in the simple present, the verb usually ends in -s: walks."
+      },
+      {
+        "prompt": "Which article fits: “I ate ___ apple”?",
+        "choices": [
+          "a",
+          "an",
+          "the a",
+          "no article ever"
+        ],
+        "answer": 1,
+        "explanation": "Use “an” before the vowel sound at the start of “apple.”"
+      },
+      {
+        "prompt": "Which is a polite way to ask for help?",
+        "choices": [
+          "Help now!",
+          "Could you please help me?",
+          "You must help.",
+          "Give help."
+        ],
+        "answer": 1,
+        "explanation": "“Could you please…” is a polite request."
+      }
+    ]
+  },
+  {
+    "id": "linc-2",
+    "topic": "ESL · TEFL · LINC",
+    "title": "Clear Sentences",
+    "level": "Intermediate",
+    "summary": "Practice verb forms, connectors, and meaning.",
+    "questions": [
+      {
+        "prompt": "Choose the correct past-tense sentence.",
+        "choices": [
+          "Yesterday I go to work.",
+          "Yesterday I went to work.",
+          "Yesterday I goes to work.",
+          "Yesterday I going to work."
+        ],
+        "answer": 1,
+        "explanation": "“Went” is the past tense of “go.”"
+      },
+      {
+        "prompt": "Which word connects two contrasting ideas?",
+        "choices": [
+          "Because",
+          "And",
+          "But",
+          "So"
+        ],
+        "answer": 2,
+        "explanation": "“But” can introduce a contrast."
+      },
+      {
+        "prompt": "Which sentence is a complete question?",
+        "choices": [
+          "Where the bus stop?",
+          "Where does the bus stop?",
+          "Where bus stop is?",
+          "Does where the bus stop."
+        ],
+        "answer": 1,
+        "explanation": "In this present-simple question, use “does” before the subject."
+      }
+    ]
+  },
+  {
+    "id": "linc-3",
+    "topic": "ESL · TEFL · LINC",
+    "title": "Reading for Real Life",
+    "level": "Intermediate",
+    "summary": "Read practical information with care.",
+    "questions": [
+      {
+        "prompt": "A sign says “Library closes at 6 p.m.” When does it close?",
+        "choices": [
+          "At 5 p.m.",
+          "At 6 p.m.",
+          "At 7 p.m.",
+          "At midnight"
+        ],
+        "answer": 1,
+        "explanation": "The sign gives a closing time of 6 p.m."
+      },
+      {
+        "prompt": "Which detail is most useful on a bus schedule?",
+        "choices": [
+          "The driver’s favorite color",
+          "Departure times",
+          "The bus’s nickname",
+          "A passenger’s birthday"
+        ],
+        "answer": 1,
+        "explanation": "Departure times help people plan when to catch a bus."
+      },
+      {
+        "prompt": "What does “appointment” usually mean?",
+        "choices": [
+          "A planned meeting at a set time",
+          "A type of weather",
+          "A payment receipt",
+          "A public holiday"
+        ],
+        "answer": 0,
+        "explanation": "An appointment is an arranged meeting, often at a specific time."
+      }
+    ]
+  },
+  {
+    "id": "college-1",
+    "topic": "College Grammar",
+    "title": "Sentence Structure Lab",
+    "level": "College prep",
+    "summary": "Strengthen sentence boundaries and clause choices.",
+    "questions": [
+      {
+        "prompt": "Which is a sentence fragment?",
+        "choices": [
+          "Although the class ended.",
+          "The class ended at noon.",
+          "Students packed their books.",
+          "We walked to the library."
+        ],
+        "answer": 0,
+        "explanation": "“Although” leaves the thought unfinished without a main clause."
+      },
+      {
+        "prompt": "Which is a complete independent clause?",
+        "choices": [
+          "When the lecture finished",
+          "Because the room was full",
+          "The students asked questions",
+          "While waiting outside"
+        ],
+        "answer": 2,
+        "explanation": "It can stand alone as a complete thought."
+      },
+      {
+        "prompt": "Which revision fixes the comma splice? “The lab was busy, we waited.”",
+        "choices": [
+          "The lab was busy; we waited.",
+          "The lab was busy, waited.",
+          "The lab, was busy we waited.",
+          "The lab was busy we, waited."
+        ],
+        "answer": 0,
+        "explanation": "A semicolon can join two closely related independent clauses."
+      }
+    ]
+  },
+  {
+    "id": "college-2",
+    "topic": "College Grammar",
+    "title": "Clear & Concise",
+    "level": "College prep",
+    "summary": "Practice agreement, parallelism, and precise wording.",
+    "questions": [
+      {
+        "prompt": "Choose the correct verb: “Each of the reports ___ a conclusion.”",
+        "choices": [
+          "have",
+          "has",
+          "are having",
+          "were"
+        ],
+        "answer": 1,
+        "explanation": "“Each” is singular, so it takes “has.”"
+      },
+      {
+        "prompt": "Which list is parallel?",
+        "choices": [
+          "to research, writing, and presentation",
+          "researching, writing, and presenting",
+          "research, writing, and to present",
+          "to research, writing, and to present"
+        ],
+        "answer": 1,
+        "explanation": "All three items use the same -ing form."
+      },
+      {
+        "prompt": "Which revision is more concise?",
+        "choices": [
+          "Due to the fact that it rained, we stayed inside.",
+          "Because it rained, we stayed inside.",
+          "For the reason that it rained, we stayed inside.",
+          "It rained, which is the reason why we stayed inside."
+        ],
+        "answer": 1,
+        "explanation": "“Because” expresses the same relationship with fewer words."
+      }
+    ]
+  },
+  {
+    "id": "college-3",
+    "topic": "College Grammar",
+    "title": "Punctuation & Sources",
+    "level": "College prep",
+    "summary": "Review quotation punctuation and source-aware writing.",
+    "questions": [
+      {
+        "prompt": "Which punctuation mark commonly introduces a list after a complete clause?",
+        "choices": [
+          "Colon (:)",
+          "Apostrophe (’)",
+          "Hyphen (-)",
+          "Question mark (?)"
+        ],
+        "answer": 0,
+        "explanation": "A colon can introduce a list after a complete clause."
+      },
+      {
+        "prompt": "What is a paraphrase?",
+        "choices": [
+          "A copy of a source word for word",
+          "An idea restated in your own words with credit to the source",
+          "A title without a source",
+          "A list of unrelated quotations"
+        ],
+        "answer": 1,
+        "explanation": "A paraphrase restates source ideas and still requires attribution."
+      },
+      {
+        "prompt": "Which sentence uses its apostrophe correctly?",
+        "choices": [
+          "The students book is new.",
+          "The student’s book is new.",
+          "The students’ book is new. (for one student)",
+          "The student,s book is new."
+        ],
+        "answer": 1,
+        "explanation": "A singular possessive noun usually takes apostrophe-s."
+      }
+    ]
+  },
+  {
+    "id": "computer-1",
+    "topic": "Computer Skills",
+    "title": "First Clicks",
+    "level": "Beginner",
+    "summary": "Get comfortable with everyday computer tools.",
+    "questions": [
+      {
+        "prompt": "Which device moves the pointer on many desktop computers?",
+        "choices": [
+          "Mouse",
+          "Printer",
+          "Speaker",
+          "Router"
+        ],
+        "answer": 0,
+        "explanation": "A mouse is a common pointing device."
+      },
+      {
+        "prompt": "What does a web browser help you do?",
+        "choices": [
+          "Visit websites",
+          "Wash a screen",
+          "Print money",
+          "Charge a keyboard"
+        ],
+        "answer": 0,
+        "explanation": "A browser displays and navigates web pages."
+      },
+      {
+        "prompt": "What is a strong reason to save your work often?",
+        "choices": [
+          "To keep a copy of your changes",
+          "To make the screen brighter",
+          "To turn off Wi-Fi",
+          "To erase the file"
+        ],
+        "answer": 0,
+        "explanation": "Saving stores changes so they are not lost if an app closes."
+      }
+    ]
+  },
+  {
+    "id": "computer-2",
+    "topic": "Computer Skills",
+    "title": "Files & Folders",
+    "level": "Beginner",
+    "summary": "Organize and find digital work.",
+    "questions": [
+      {
+        "prompt": "What is a folder mainly used for?",
+        "choices": [
+          "Organizing files",
+          "Making a password public",
+          "Increasing screen size",
+          "Replacing a keyboard"
+        ],
+        "answer": 0,
+        "explanation": "Folders group files to make them easier to organize."
+      },
+      {
+        "prompt": "Which file name is easiest to recognize later?",
+        "choices": [
+          "final.doc",
+          "work2.doc",
+          "science-project-notes.doc",
+          "newnew.doc"
+        ],
+        "answer": 2,
+        "explanation": "A descriptive name makes a file’s contents easier to identify."
+      },
+      {
+        "prompt": "What does “download” usually mean?",
+        "choices": [
+          "Receive a file from an online service to your device",
+          "Send a file to a printer",
+          "Delete a folder",
+          "Rename a browser"
+        ],
+        "answer": 0,
+        "explanation": "Downloading transfers a file from a remote service to your device."
+      }
+    ]
+  },
+  {
+    "id": "computer-3",
+    "topic": "Computer Skills",
+    "title": "Smart & Safe Online",
+    "level": "All ages",
+    "summary": "Make thoughtful choices while using the internet.",
+    "questions": [
+      {
+        "prompt": "A message asks for your password through an unfamiliar link. What is safest?",
+        "choices": [
+          "Enter it quickly",
+          "Share it with friends",
+          "Do not use the link; check with a trusted adult or the official site",
+          "Post it in a comment"
+        ],
+        "answer": 2,
+        "explanation": "Unexpected password requests may be phishing; verify through a trusted channel."
+      },
+      {
+        "prompt": "What is a useful purpose of a strong, unique password?",
+        "choices": [
+          "Make accounts harder to access without permission",
+          "Let everyone remember one shared password",
+          "Speed up downloads",
+          "Replace software updates"
+        ],
+        "answer": 0,
+        "explanation": "Unique passwords limit the impact if another service is compromised."
+      },
+      {
+        "prompt": "Which information should you avoid sharing publicly?",
+        "choices": [
+          "A favorite book genre",
+          "Your home address",
+          "A general school subject",
+          "A made-up team name"
+        ],
+        "answer": 1,
+        "explanation": "A home address is sensitive personal information."
+      }
+    ]
+  },
+  {
+    "id": "it-1",
+    "topic": "Basic IT",
+    "title": "Inside the Computer",
+    "level": "Beginner",
+    "summary": "Meet common parts of a computer system.",
+    "questions": [
+      {
+        "prompt": "What is RAM mainly used for while a computer is running?",
+        "choices": [
+          "Temporary working memory",
+          "Long-term printed storage",
+          "Internet billing",
+          "Screen cleaning"
+        ],
+        "answer": 0,
+        "explanation": "RAM temporarily holds data and instructions in active use."
+      },
+      {
+        "prompt": "Which part performs many instructions and calculations?",
+        "choices": [
+          "CPU",
+          "Monitor",
+          "Keyboard",
+          "Webcam"
+        ],
+        "answer": 0,
+        "explanation": "The CPU executes program instructions and calculations."
+      },
+      {
+        "prompt": "Which device commonly stores files even when powered off?",
+        "choices": [
+          "SSD",
+          "RAM module",
+          "CPU cache only",
+          "Display cable"
+        ],
+        "answer": 0,
+        "explanation": "An SSD is non-volatile storage that retains files without power."
+      }
+    ]
+  },
+  {
+    "id": "it-2",
+    "topic": "Basic IT",
+    "title": "Network Navigator",
+    "level": "Beginner",
+    "summary": "Understand basic networking terms.",
+    "questions": [
+      {
+        "prompt": "What does Wi-Fi allow devices to do?",
+        "choices": [
+          "Connect to a network wirelessly",
+          "Print without ink",
+          "Store every file in RAM",
+          "Charge from the screen"
+        ],
+        "answer": 0,
+        "explanation": "Wi-Fi is a wireless networking technology."
+      },
+      {
+        "prompt": "What does an IP address help identify?",
+        "choices": [
+          "A device or network interface on an IP network",
+          "A computer’s screen color",
+          "A user’s favorite app",
+          "The size of a file"
+        ],
+        "answer": 0,
+        "explanation": "An IP address identifies a network interface for communication on an IP network."
+      },
+      {
+        "prompt": "What is a router commonly used for at home?",
+        "choices": [
+          "Connecting devices and directing network traffic",
+          "Editing photos",
+          "Typing documents",
+          "Cooling a laptop"
+        ],
+        "answer": 0,
+        "explanation": "A router connects local devices and forwards traffic between networks."
+      }
+    ]
+  },
+  {
+    "id": "it-3",
+    "topic": "Basic IT",
+    "title": "Digital Safety Basics",
+    "level": "All ages",
+    "summary": "Practice simple, responsible security habits.",
+    "questions": [
+      {
+        "prompt": "What does two-factor authentication add?",
+        "choices": [
+          "A second kind of sign-in check",
+          "A second public password",
+          "A larger screen",
+          "Automatic file deletion"
+        ],
+        "answer": 0,
+        "explanation": "It asks for another verification factor in addition to a password."
+      },
+      {
+        "prompt": "Why install operating system updates?",
+        "choices": [
+          "They can include security fixes and improvements",
+          "They guarantee no future problems",
+          "They share passwords",
+          "They remove the need for backups"
+        ],
+        "answer": 0,
+        "explanation": "Updates often include security fixes and other improvements."
+      },
+      {
+        "prompt": "What should you do with a suspicious attachment?",
+        "choices": [
+          "Open it to see what happens",
+          "Forward it to everyone",
+          "Avoid opening it and ask a trusted adult or IT helper",
+          "Rename it as safe"
+        ],
+        "answer": 2,
+        "explanation": "Unexpected attachments can be malicious; verify before opening."
+      }
+    ]
+  },
+  {
+    "id": "anime-1",
+    "topic": "Anime & TV",
+    "title": "Stories on Screen",
+    "level": "All ages",
+    "summary": "Explore storytelling words used in animation and TV.",
+    "questions": [
+      {
+        "prompt": "What is an episode?",
+        "choices": [
+          "One installment in a series",
+          "A camera battery",
+          "A type of soundtrack",
+          "A character’s nickname"
+        ],
+        "answer": 0,
+        "explanation": "An episode is one part of a television or streaming series."
+      },
+      {
+        "prompt": "Who is the protagonist?",
+        "choices": [
+          "The central character in a story",
+          "The person who sells tickets",
+          "The final scene",
+          "The background music"
+        ],
+        "answer": 0,
+        "explanation": "The protagonist is the main character or one of the main characters."
+      },
+      {
+        "prompt": "What does “genre” describe?",
+        "choices": [
+          "A category or style of story",
+          "The screen size",
+          "The release date only",
+          "The number of actors"
+        ],
+        "answer": 0,
+        "explanation": "Genre describes a category such as comedy, fantasy, or adventure."
+      }
+    ]
+  },
+  {
+    "id": "anime-2",
+    "topic": "Anime & TV",
+    "title": "Animation Workshop",
+    "level": "All ages",
+    "summary": "Learn how animated stories are planned and made.",
+    "questions": [
+      {
+        "prompt": "What is a storyboard?",
+        "choices": [
+          "A sequence of drawings planning scenes",
+          "A list of audience names",
+          "A finished television remote",
+          "A type of subtitle"
+        ],
+        "answer": 0,
+        "explanation": "Storyboards use panels to plan action and composition before production."
+      },
+      {
+        "prompt": "What is animation?",
+        "choices": [
+          "Creating the appearance of movement from images",
+          "Recording only live sports",
+          "Printing a book cover",
+          "Changing a show’s title"
+        ],
+        "answer": 0,
+        "explanation": "Animation creates the illusion of movement by displaying images in sequence."
+      },
+      {
+        "prompt": "What is dialogue?",
+        "choices": [
+          "Words spoken by characters",
+          "A scene’s background color",
+          "The end credits",
+          "A camera lens"
+        ],
+        "answer": 0,
+        "explanation": "Dialogue is spoken conversation in a story."
+      }
+    ]
+  },
+  {
+    "id": "anime-3",
+    "topic": "Anime & TV",
+    "title": "Character Clue Crew",
+    "level": "All ages",
+    "summary": "Think about character roles without spoilers.",
+    "questions": [
+      {
+        "prompt": "What is a supporting character?",
+        "choices": [
+          "A character who helps develop the story alongside the main character",
+          "The episode schedule",
+          "A type of animation frame",
+          "The show’s title card"
+        ],
+        "answer": 0,
+        "explanation": "Supporting characters contribute to the story without necessarily being the central character."
+      },
+      {
+        "prompt": "What can a character’s goal help an audience understand?",
+        "choices": [
+          "What the character is trying to achieve",
+          "The TV screen size",
+          "The episode length only",
+          "The animation software brand"
+        ],
+        "answer": 0,
+        "explanation": "A character’s goal helps explain their choices and motivates the plot."
+      },
+      {
+        "prompt": "What is a spoiler?",
+        "choices": [
+          "Information that reveals an important story event",
+          "A kind of microphone",
+          "A list of animation colors",
+          "A show’s theme song"
+        ],
+        "answer": 0,
+        "explanation": "A spoiler reveals a story detail viewers may prefer to discover themselves."
+      }
+    ]
+  }
+]
