@@ -3,6 +3,7 @@ import { starterQuizzes, topicIcons, topicNames } from './quizData';
 
 const PROFILE_KEY = 'brightsteps.profile';
 const LEARNERS_KEY = 'brightsteps.learners';
+const CREDENTIALS_KEY = 'brightsteps.credentials';
 const ATTEMPTS_KEY = 'brightsteps.attempts';
 const CUSTOM_KEY = 'brightsteps.customQuizzes';
 const HIDDEN_KEY = 'brightsteps.hiddenQuizzes';
@@ -22,6 +23,36 @@ function saveStorage(key, value) {
   window.localStorage.setItem(key, JSON.stringify(value));
 }
 
+async function derivePasswordHash(password, saltBytes) {
+  const key = await window.crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(password),
+    'PBKDF2',
+    false,
+    ['deriveBits'],
+  );
+  const bits = await window.crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations: 310000, hash: 'SHA-256' },
+    key,
+    256,
+  );
+  return new Uint8Array(bits);
+}
+
+function toBase64(bytes) {
+  return window.btoa(String.fromCharCode(...bytes));
+}
+
+function fromBase64(value) {
+  return Uint8Array.from(window.atob(value), (character) => character.charCodeAt(0));
+}
+
+async function createPasswordVerifier(password) {
+  const salt = window.crypto.getRandomValues(new Uint8Array(16));
+  const hash = await derivePasswordHash(password, salt);
+  return { salt: toBase64(salt), hash: toBase64(hash) };
+}
+
 function getNextGift(points) {
   return GIFTS.find((gift) => points < gift) ?? null;
 }
@@ -30,11 +61,13 @@ function App() {
   const [activePage, setActivePage] = useState('learn');
   const [profile, setProfile] = useState(() => readStorage(PROFILE_KEY, null));
   const [learners, setLearners] = useState(() => readStorage(LEARNERS_KEY, []));
+  const [credentials, setCredentials] = useState(() => readStorage(CREDENTIALS_KEY, []));
   const [attempts, setAttempts] = useState(() => readStorage(ATTEMPTS_KEY, []));
   const [customQuizzes, setCustomQuizzes] = useState(() => readStorage(CUSTOM_KEY, []));
   const [hiddenQuizzes, setHiddenQuizzes] = useState(() => readStorage(HIDDEN_KEY, []));
   const [guestUsed, setGuestUsed] = useState(() => readStorage(GUEST_KEY, false));
   const [topicFilter, setTopicFilter] = useState('All topics');
+  const [showAllQuizzes, setShowAllQuizzes] = useState(false);
   const [search, setSearch] = useState('');
   const [modal, setModal] = useState('');
   const [activeQuiz, setActiveQuiz] = useState(null);
@@ -51,6 +84,7 @@ function App() {
 
   useEffect(() => saveStorage(PROFILE_KEY, profile), [profile]);
   useEffect(() => saveStorage(LEARNERS_KEY, learners), [learners]);
+  useEffect(() => saveStorage(CREDENTIALS_KEY, credentials), [credentials]);
   useEffect(() => saveStorage(ATTEMPTS_KEY, attempts), [attempts]);
   useEffect(() => saveStorage(CUSTOM_KEY, customQuizzes), [customQuizzes]);
   useEffect(() => saveStorage(HIDDEN_KEY, hiddenQuizzes), [hiddenQuizzes]);
@@ -71,7 +105,7 @@ function App() {
     return [...seeded, ...newQuizzes].filter((item) => !hiddenQuizzes.includes(item.id));
   }, [customQuizzes, hiddenQuizzes]);
 
-  const visibleQuizzes = useMemo(() => {
+  const matchingQuizzes = useMemo(() => {
     const searchTerm = search.trim().toLowerCase();
     return quizzes.filter((item) => {
       const matchesTopic = topicFilter === 'All topics' || item.topic === topicFilter;
@@ -79,6 +113,7 @@ function App() {
       return matchesTopic && matchesSearch && item.isPublished !== false;
     });
   }, [quizzes, search, topicFilter]);
+  const visibleQuizzes = showAllQuizzes ? matchingQuizzes : matchingQuizzes.slice(0, 6);
 
   const points = profile?.points ?? 0;
   const nextGift = getNextGift(points);
@@ -152,25 +187,66 @@ function App() {
     setModal('result');
   }
 
-  function createProfile(name) {
+  async function createProfile(name, email, password) {
     const cleanName = name.trim();
     if (cleanName.length < 2) {
       showNotice('Choose a name with at least two characters.');
       return false;
     }
-    const existing = learners.find((learner) => learner.name.toLowerCase() === cleanName.toLowerCase());
-    if (existing) {
-      setProfile(existing);
-      setModal('');
-      showNotice(`Welcome back, ${existing.name}!`);
-      return true;
+    const cleanEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      showNotice('Enter a valid email address.');
+      return false;
     }
-    const learner = { id: crypto.randomUUID(), name: cleanName, points: 0, quizzesCompleted: 0 };
+    if (password.length < 8) {
+      showNotice('Use a password with at least 8 characters.');
+      return false;
+    }
+    if (learners.some((learner) => learner.email === cleanEmail)) {
+      showNotice('An account already uses that email. Sign in instead.');
+      return false;
+    }
+
+    const learner = { id: crypto.randomUUID(), name: cleanName, email: cleanEmail, points: 0, quizzesCompleted: 0 };
+    const verifier = await createPasswordVerifier(password);
     setLearners((current) => [learner, ...current]);
+    setCredentials((current) => [{ learnerId: learner.id, email: cleanEmail, ...verifier }, ...current]);
     setProfile(learner);
     setModal('');
-    showNotice(`Your free learner profile is ready, ${cleanName}!`);
+    showNotice(`Your local preview account is ready, ${cleanName}!`);
     return true;
+  }
+
+  async function signInWithEmail(email, password) {
+    const cleanEmail = email.trim().toLowerCase();
+    const credential = credentials.find((item) => item.email === cleanEmail);
+    if (!credential) {
+      showNotice('We couldn’t find an account with that email. Check it or create a free account.');
+      return false;
+    }
+    const hash = await derivePasswordHash(password, fromBase64(credential.salt));
+    if (toBase64(hash) !== credential.hash) {
+      showNotice('That password doesn’t match this local preview account.');
+      return false;
+    }
+    const learner = learners.find((item) => item.id === credential.learnerId);
+    if (!learner) {
+      showNotice('This local account is missing its learner profile. Create a new profile to continue.');
+      return false;
+    }
+    setProfile(learner);
+    setModal('');
+    showNotice(`Welcome back, ${learner.name}!`);
+    return true;
+  }
+
+  function chooseTopic(topic) {
+    setTopicFilter(topic);
+    setShowAllQuizzes(false);
+  }
+
+  function explainProviderPreview(provider) {
+    showNotice(`${provider} sign-in needs OAuth setup and a connected server. Use email and password in this preview.`);
   }
 
   function signOut() {
@@ -241,7 +317,7 @@ function App() {
               <button className="text-button" onClick={signOut}>Sign out</button>
             </>
           ) : (
-            <button className="button button-outline button-small" onClick={() => setModal('account')}>Free profile</button>
+            <button className="button button-outline button-small" onClick={() => setModal('account')}>Sign in</button>
           )}
         </div>
       </header>
@@ -252,71 +328,83 @@ function App() {
             <section className="hero">
               <div className="hero-copy">
                 <p className="eyebrow"><span className="eyebrow-dot" /> A brighter way to learn</p>
-                <h1>Small steps.<br /><span>Big “I got it!”</span></h1>
-                <p className="hero-description">Pick a quick quiz, explore something new, and watch your confidence grow—one fun question at a time.</p>
+                <h1>Pick a topic.<br /><span>Let curiosity play!</span></h1>
+                <p className="hero-description">Quick, friendly quizzes for curious minds. Pick a subject and let’s go!</p>
                 <div className="hero-actions">
-                  <a className="button button-primary" href="#quiz-library">Explore quizzes <span aria-hidden="true">↘</span></a>
-                  {!profile && <button className="button button-soft" onClick={() => setModal('account')}>Create free profile</button>}
+                  <a className="button button-primary" href="#quiz-library">Find a quiz <span aria-hidden="true">→</span></a>
+                  {!profile && <button className="button button-soft" onClick={() => setModal('account')}>Join for free</button>}
                 </div>
-                <div className="hero-proof"><span className="avatar-stack"><i>J</i><i>A</i><i>M</i></span><span>Curiosity lives here <b>✳</b></span></div>
               </div>
-              <div className="hero-art" aria-label="Illustration of books, a star, and a growing plant">
-                <div className="art-sun" />
-                <div className="art-star">✦</div>
-                <div className="art-card art-card-top"><span>✨</span><strong>You're doing<br />great!</strong><small>keep it up</small></div>
-                <div className="art-book art-book-one" />
-                <div className="art-book art-book-two" />
-                <div className="art-plant"><i /><i /><i /><b /></div>
-                <div className="art-dot art-dot-one" /><div className="art-dot art-dot-two" />
+              <div className="hero-art" aria-hidden="true">
+                <div className="hero-sparkle sparkle-one">✦</div>
+                <div className="hero-mascot"><span>📚</span><b>?</b></div>
+                <div className="hero-sticker sticker-one">🌈</div>
+                <div className="hero-sticker sticker-two">⭐</div>
+                <div className="hero-caption">Little quiz<br />big discoveries!</div>
               </div>
             </section>
 
             <section className="progress-wrap" aria-label="Your learning progress">
-              <div className="progress-card">
+              <div className={`progress-card${profile ? ' has-reward' : ''}`}>
                 <div className="progress-icon">✦</div>
                 <div className="progress-copy">
-                  <p className="eyebrow">YOUR LITTLE WINS ADD UP</p>
-                  <h2>{profile ? `${points.toLocaleString()} points` : 'Your next big win starts here'}</h2>
+                  <p className="eyebrow">{profile ? 'YOUR LITTLE WINS ADD UP' : 'ONE QUIZ AT A TIME'}</p>
+                  <h2>{profile ? `${points.toLocaleString()} points` : 'Play as a guest or join for free'}</h2>
                   <p>{profile ? (nextGift === null ? 'You’ve reached every reward milestone!' : `You're ${(nextGift - points).toLocaleString()} points away from your next reward.`) : (guestUsed ? 'You’ve used your guest quiz. Make a free profile to unlock more and save your points.' : 'Try one quiz as a guest, or make a free profile to unlock the library and save your points.')}</p>
-                  <div className="progress-track" role="progressbar" aria-label="Progress toward your next reward" aria-valuenow={profile ? progressPercent : 0} aria-valuemin="0" aria-valuemax="100">
-                    <span style={{ width: `${profile ? progressPercent : 0}%` }} />
-                  </div>
-                  <div className="progress-labels"><span>0 pts</span><span>{nextGift === null ? 'All milestones reached' : `${nextGift.toLocaleString()} pts · next reward`}</span></div>
+                  {profile && <>
+                    <div className="progress-track" role="progressbar" aria-label="Progress toward your next reward" aria-valuenow={progressPercent} aria-valuemin="0" aria-valuemax="100">
+                      <span style={{ width: `${progressPercent}%` }} />
+                    </div>
+                    <div className="progress-labels"><span>0 pts</span><span>{nextGift === null ? 'All milestones reached' : `${nextGift.toLocaleString()} pts · next reward`}</span></div>
+                  </>}
                 </div>
-                <div className="reward-badge"><span aria-hidden="true">🎁</span><strong>{nextGift?.toLocaleString() ?? 'All'}</strong><small>{nextGift === null ? 'rewards' : 'points'}</small></div>
+                {profile && <div className="reward-badge"><span aria-hidden="true">🎁</span><strong>{nextGift?.toLocaleString() ?? 'All'}</strong><small>{nextGift === null ? 'rewards' : 'points'}</small></div>}
               </div>
             </section>
 
             <section className="content-section" id="quiz-library">
               <div className="section-heading">
-                <div><p className="eyebrow">YOUR CURIOSITY, YOUR WAY</p><h2>Find your next favorite</h2></div>
+                <div><p className="eyebrow">YOUR CURIOSITY, YOUR WAY</p><h2>What sounds fun today?</h2></div>
                 <div className="quiz-search"><span aria-hidden="true">⌕</span><input aria-label="Search quizzes" placeholder="Search quizzes..." value={search} onChange={(event) => setSearch(event.target.value)} /></div>
               </div>
-              <div className="topic-filters" aria-label="Filter by topic">
-                {['All topics', ...topicNames].map((topic) => (
-                  <button key={topic} className={topicFilter === topic ? 'topic-chip selected' : 'topic-chip'} onClick={() => setTopicFilter(topic)}>
-                    {topic !== 'All topics' && <span aria-hidden="true">{topicIcons[topic]}</span>}{topic}
+              <div className="library-layout">
+                <aside className="topic-sidebar" aria-label="Browse quiz topics">
+                  <div className="sidebar-heading"><span>🌟</span><strong>Pick a subject</strong></div>
+                  <button className={`topic-row topic-all${topicFilter === 'All topics' ? ' selected' : ''}`} onClick={() => chooseTopic('All topics')} aria-pressed={topicFilter === 'All topics'}>
+                    <span className="topic-icon">✨</span><span>All topics</span><span className="topic-count">{quizzes.length}</span>
                   </button>
-                ))}
+                  {topicNames.map((topic, index) => (
+                    <button
+                      key={topic}
+                      className={`topic-row${topicFilter === topic ? ' selected' : ''}`}
+                      style={{ '--topic-tint': `var(--topic-${index % 6})` }}
+                      onClick={() => chooseTopic(topic)}
+                      aria-pressed={topicFilter === topic}
+                    >
+                      <span className="topic-icon">{topicIcons[topic]}</span><span>{topic}</span><span className="topic-count">{quizzes.filter((item) => item.topic === topic).length}</span>
+                    </button>
+                  ))}
+                </aside>
+                <div className="quiz-results">
+                  <div className="results-heading">
+                    <div><h3>{topicFilter === 'All topics' ? 'A few favorites to start' : topicFilter}</h3><p>{matchingQuizzes.length} fun {matchingQuizzes.length === 1 ? 'quiz' : 'quizzes'} ready to play</p></div>
+                    {topicFilter !== 'All topics' && <button className="text-button clear-filter" onClick={() => chooseTopic('All topics')}>All topics</button>}
+                  </div>
+                  <div className="quiz-grid">
+                    {visibleQuizzes.map((item, index) => (
+                      <article className={`quiz-card color-${index % 4}`} key={item.id}>
+                        <div className="quiz-card-top"><span className="quiz-icon">{topicIcons[item.topic] ?? '✦'}</span><span className="question-count">{item.questions.length} questions</span></div>
+                        <p className="quiz-topic">{item.topic}</p>
+                        <h3>{item.title}</h3>
+                        <p className="quiz-summary">{item.summary}</p>
+                        <div className="quiz-card-bottom"><span className="grade-pill">{item.level}</span><button className="play-button" onClick={() => startQuiz(item)} aria-label={`Play ${item.title}`}>Play <span aria-hidden="true">↗</span></button></div>
+                      </article>
+                    ))}
+                  </div>
+                  {matchingQuizzes.length === 0 && <div className="empty-state"><span>🔎</span><h3>No quizzes found</h3><p>Try a different search or subject.</p></div>}
+                  {matchingQuizzes.length > 6 && <button className="show-more-button" onClick={() => setShowAllQuizzes((value) => !value)}>{showAllQuizzes ? 'Show fewer quizzes' : `Show all ${matchingQuizzes.length} quizzes`} <span aria-hidden="true">{showAllQuizzes ? '↑' : '↓'}</span></button>}
+                </div>
               </div>
-              <div className="quiz-grid">
-                {visibleQuizzes.map((item, index) => (
-                  <article className={`quiz-card color-${index % 4}`} key={item.id}>
-                    <div className="quiz-card-top"><span className="quiz-icon">{topicIcons[item.topic] ?? '✦'}</span><span className="question-count">{item.questions.length} questions</span></div>
-                    <p className="quiz-topic">{item.topic}</p>
-                    <h3>{item.title}</h3>
-                    <p className="quiz-summary">{item.summary}</p>
-                    <div className="quiz-card-bottom"><span className="grade-pill">{item.level}</span><button className="play-button" onClick={() => startQuiz(item)} aria-label={`Play ${item.title}`}>Play <span aria-hidden="true">↗</span></button></div>
-                  </article>
-                ))}
-              </div>
-              {visibleQuizzes.length === 0 && <div className="empty-state"><span>🔎</span><h3>No quizzes found</h3><p>Try a different search or topic.</p></div>}
-              <p className="library-note"><span>✦</span> More quizzes are on the way. Teachers can add and review new ones in the studio.</p>
-            </section>
-
-            <section className="reward-section">
-              <div><p className="eyebrow">A LITTLE MOTIVATION</p><h2>Keep collecting<br />those good vibes.</h2><p>Every completed quiz brings you closer to a little surprise. Learning is its own reward—and the points are a fun bonus.</p></div>
-              <div className="reward-steps">{GIFTS.map((gift, index) => <div className="reward-step" key={gift}><span className={`reward-step-icon reward-${index}`}>{['🌱', '⭐', '🎁'][index]}</span><div><strong>{gift.toLocaleString()} points</strong><small>{['First little win', 'Super learner', 'BrightSteps star'][index]}</small></div>{points >= gift && <b className="earned-tag">Earned</b>}</div>)}</div>
             </section>
           </>
         )}
@@ -371,16 +459,46 @@ function App() {
         </div>
       )}
 
-      {modal === 'account' && <ProfileModal learners={learners} onClose={() => setModal('')} onCreate={createProfile} onSignIn={(learner) => { setProfile(learner); setModal(''); showNotice(`Welcome back, ${learner.name}!`); }} />}
+      {modal === 'account' && <ProfileModal learners={learners} onClose={() => setModal('')} onCreate={createProfile} onSignIn={signInWithEmail} onProviderClick={explainProviderPreview} />}
       {modal === 'result' && completedQuiz && <ResultModal result={completedQuiz} onClose={closeQuiz} onCreateProfile={() => { setModal('account'); setCompletedQuiz(null); }} />}
     </div>
   );
 }
 
-function ProfileModal({ learners, onClose, onCreate, onSignIn }) {
+function ProfileModal({ learners, onClose, onCreate, onSignIn, onProviderClick }) {
+  const [mode, setMode] = useState(learners.length > 0 ? 'signin' : 'signup');
   const [name, setName] = useState('');
-  const [existingId, setExistingId] = useState(learners[0]?.id ?? '');
-  const [showCreate, setShowCreate] = useState(learners.length === 0);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const isSignup = mode === 'signup';
+
+  async function submit(event) {
+    event.preventDefault();
+    setErrorMessage('');
+    if (isSignup && password !== confirmPassword) {
+      setErrorMessage('Those passwords don’t match yet.');
+      return;
+    }
+
+    try {
+      const succeeded = isSignup
+        ? await onCreate(name, email, password)
+        : await onSignIn(email, password);
+      if (succeeded) {
+        setPassword('');
+        setConfirmPassword('');
+      }
+    } catch {
+      setErrorMessage('We couldn’t complete that in this browser. Please try again.');
+    }
+  }
+
+  function chooseProvider(provider) {
+    setErrorMessage(`${provider} sign-in isn’t connected in this preview. Use email and password here.`);
+    onProviderClick(provider);
+  }
 
   return (
     <div className="modal-backdrop" role="presentation">
@@ -388,27 +506,45 @@ function ProfileModal({ learners, onClose, onCreate, onSignIn }) {
         <button className="icon-button modal-close" onClick={onClose} aria-label="Close">×</button>
         <div className="account-illustration">✦</div>
         <p className="eyebrow">YOUR BRIGHTSTEPS PROFILE</p>
-        <h2 id="account-title">{showCreate ? 'Make it yours.' : 'Welcome back!'}</h2>
-        <p className="modal-description">A free profile saves your points and opens the full quiz library on this device.</p>
-        {!showCreate && learners.length > 0 && (
-          <>
-            <label className="field-label" htmlFor="saved-profile">Choose your learner profile</label>
-            <select id="saved-profile" className="field-input" value={existingId} onChange={(event) => setExistingId(event.target.value)}>
-              {learners.map((learner) => <option value={learner.id} key={learner.id}>{learner.name} · {learner.points.toLocaleString()} points</option>)}
-            </select>
-            <button className="button button-primary modal-submit" onClick={() => onSignIn(learners.find((learner) => learner.id === existingId))}>Sign in <span aria-hidden="true">→</span></button>
-            <button className="text-button modal-switch" onClick={() => setShowCreate(true)}>Create a new free profile</button>
-          </>
-        )}
-        {showCreate && (
-          <form onSubmit={(event) => { event.preventDefault(); onCreate(name); }}>
-            <label className="field-label" htmlFor="learner-name">What should we call you?</label>
-            <input id="learner-name" className="field-input" value={name} onChange={(event) => setName(event.target.value)} placeholder="Your first name or nickname" maxLength="32" autoComplete="nickname" required />
-            <button className="button button-primary modal-submit" type="submit">Create free profile <span aria-hidden="true">→</span></button>
-            {learners.length > 0 && <button type="button" className="text-button modal-switch" onClick={() => setShowCreate(false)}>Back to sign in</button>}
-          </form>
-        )}
-        <p className="privacy-note">This local preview stores profile names and points in your browser only. Don’t use real children’s personal information yet.</p>
+        <h2 id="account-title">{isSignup ? 'Let’s get you started!' : 'Welcome back!'}</h2>
+        <p className="modal-description">{isSignup ? 'Create a free profile to save points and open every quiz.' : 'Sign in to pick up where you left off.'}</p>
+        <div className="auth-tabs" role="tablist" aria-label="Account options">
+          <button type="button" role="tab" aria-selected={isSignup} className={isSignup ? 'auth-tab selected' : 'auth-tab'} onClick={() => { setMode('signup'); setErrorMessage(''); }}>Create account</button>
+          <button type="button" role="tab" aria-selected={!isSignup} className={!isSignup ? 'auth-tab selected' : 'auth-tab'} onClick={() => { setMode('signin'); setErrorMessage(''); }}>Sign in</button>
+        </div>
+        <div className="social-login" aria-label="Sign in with a social account">
+          <p>Continue with</p>
+          <div className="social-grid">
+            {[
+              ['Google / Gmail', 'G', 'google'],
+              ['Facebook', 'f', 'facebook'],
+              ['Snapchat', '👻', 'snapchat'],
+              ['X', '𝕏', 'x'],
+            ].map(([label, icon, provider]) => (
+              <button type="button" className={`social-button social-${provider}`} key={provider} onClick={() => chooseProvider(label)}>
+                <span aria-hidden="true">{icon}</span>{label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="form-divider"><span>or use email</span></div>
+        <form onSubmit={submit}>
+          {isSignup && <>
+            <label className="field-label" htmlFor="learner-name">Name or nickname</label>
+            <input id="learner-name" className="field-input" value={name} onChange={(event) => setName(event.target.value)} placeholder="What should we call you?" maxLength="32" autoComplete="nickname" required />
+          </>}
+          <label className="field-label" htmlFor="learner-email">Email address</label>
+          <input id="learner-email" className="field-input" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" maxLength="254" required />
+          <label className="field-label" htmlFor="learner-password">Password</label>
+          <input id="learner-password" className="field-input" type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder={isSignup ? 'At least 8 characters' : 'Your password'} autoComplete={isSignup ? 'new-password' : 'current-password'} minLength="8" maxLength="128" required />
+          {isSignup && <>
+            <label className="field-label" htmlFor="learner-confirm-password">Confirm password</label>
+            <input id="learner-confirm-password" className="field-input" type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Type your password again" autoComplete="new-password" minLength="8" maxLength="128" required />
+          </>}
+          {errorMessage && <p className="auth-error" role="alert">{errorMessage}</p>}
+          <button className="button button-primary modal-submit" type="submit">{isSignup ? 'Create free account' : 'Sign in'} <span aria-hidden="true">→</span></button>
+        </form>
+        <p className="privacy-note">Preview only: accounts and progress stay in this browser. Don’t use a real password or a child’s personal email here. Social sign-in needs secure provider setup before launch.</p>
       </section>
     </div>
   );

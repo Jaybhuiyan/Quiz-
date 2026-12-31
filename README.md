@@ -7,7 +7,7 @@ BrightSteps is a responsive quiz-learning prototype for children, educators, and
 - **Live demo:** https://jaybhuiyan.github.io/Quiz-/
 - **Source code:** https://github.com/Jaybhuiyan/Quiz-
 
-The live GitHub Pages site is a static React preview. Learner profiles, quizzes created in the teacher studio, and points are stored in the browser on the device using the demo. The ASP.NET API and SQLite database are available for local development only and are not connected to the public demo.
+The live GitHub Pages site is a static React preview. Learner profiles, email/password preview verifiers, quizzes created in the teacher studio, and points are stored in the browser on the device using the demo. The ASP.NET API and SQLite database are available for local development only and are not connected to the public demo.
 
 ## Run the learner preview
 
@@ -18,9 +18,9 @@ npm install
 npm run dev
 ```
 
-Open the address printed by Vite (normally `http://127.0.0.1:5173`). The preview supports quiz browsing, timed quiz play, answer explanations, local points/reward progress, free learner profiles, and a local teacher studio.
+Open the address printed by Vite (normally `http://127.0.0.1:5173`). The preview supports color-coded topic navigation, quiz search, timed quiz play, answer explanations, local points/reward progress, email/password profile screens, and a local teacher studio.
 
-The current React preview saves profiles, quiz edits, and points in the browser's local storage. It is not yet connected to the API's account or persistence endpoints; local profile selection is a demo convenience, not authentication. Use made-up names only.
+The current React preview saves profiles, PBKDF2 password verifiers, quiz edits, and points in the browser's local storage. It is not connected to the API's account or persistence endpoints and is not production authentication. Google/Gmail, Facebook, Snapchat, and X buttons are clearly marked as not connected until OAuth applications and a secure backend are configured. Use made-up names, email addresses, and passwords only.
 
 ## Run the ASP.NET Core API
 
