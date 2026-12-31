@@ -1,6 +1,6 @@
-# BrightSteps Quiz
+# LTE Learn-to-Earn
 
-BrightSteps is a responsive quiz-learning prototype for children, educators, and families. It includes a React learning experience, a starter quiz library, and an ASP.NET Core API backed by a local SQLite database.
+LTE Learn-to-Earn is a responsive quiz-learning prototype for children, educators, and families. Complete quizzes, collect points, and get closer to a reward. It includes a React learning experience, a starter quiz library, and an ASP.NET Core API backed by a local SQLite database.
 
 ## Portfolio links
 

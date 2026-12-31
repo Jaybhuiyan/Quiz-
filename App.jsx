@@ -300,9 +300,10 @@ function App() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <a className="brand" href="#top" onClick={() => setActivePage('learn')} aria-label="BrightSteps home">
-          <span className="brand-mark" aria-hidden="true">b</span>
-          <span className="brand-name">brightsteps<span>.</span></span>
+        <a className="brand" href="#top" onClick={() => setActivePage('learn')} aria-label="LTE Learn-to-Earn home">
+          <span className="brand-mark" aria-hidden="true">LTE</span>
+          <span className="brand-name">Learn-to-Earn</span>
+          <span className="brand-bulb" aria-hidden="true">💡</span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
           <button className={activePage === 'learn' ? 'nav-link active' : 'nav-link'} onClick={() => setActivePage('learn')}>Explore</button>
@@ -327,20 +328,20 @@ function App() {
           <>
             <section className="hero">
               <div className="hero-copy">
-                <p className="eyebrow"><span className="eyebrow-dot" /> A brighter way to learn</p>
-                <h1>Pick a topic.<br /><span>Let curiosity play!</span></h1>
-                <p className="hero-description">Quick, friendly quizzes for curious minds. Pick a subject and let’s go!</p>
+                <p className="eyebrow"><span className="eyebrow-dot" /> YOUR NEXT LITTLE REWARD</p>
+                <h1>You are closer<br /><span>to your gift!</span></h1>
+                <p className="hero-description">Complete a quiz, collect points, and get one step closer to your next surprise.</p>
                 <div className="hero-actions">
-                  <a className="button button-primary" href="#quiz-library">Find a quiz <span aria-hidden="true">→</span></a>
+                  <a className="button button-primary" href="#quiz-library"><span aria-hidden="true">🎁</span> COMPLETE A QUIZ <span aria-hidden="true">→</span></a>
                   {!profile && <button className="button button-soft" onClick={() => setModal('account')}>Join for free</button>}
                 </div>
               </div>
               <div className="hero-art" aria-hidden="true">
                 <div className="hero-sparkle sparkle-one">✦</div>
-                <div className="hero-mascot"><span>📚</span><b>?</b></div>
+                <div className="hero-mascot"><span>🎁</span><b>✦</b></div>
                 <div className="hero-sticker sticker-one">🌈</div>
                 <div className="hero-sticker sticker-two">⭐</div>
-                <div className="hero-caption">Little quiz<br />big discoveries!</div>
+                <div className="hero-caption">COMPLETE A QUIZ<br />unwrap a little joy!</div>
               </div>
             </section>
 
@@ -377,7 +378,7 @@ function App() {
                     <button
                       key={topic}
                       className={`topic-row${topicFilter === topic ? ' selected' : ''}`}
-                      style={{ '--topic-tint': `var(--topic-${index % 6})` }}
+                      style={{ '--topic-tint': `var(--topic-${index})` }}
                       onClick={() => chooseTopic(topic)}
                       aria-pressed={topicFilter === topic}
                     >
@@ -426,7 +427,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="#top" onClick={() => setActivePage('learn')}><span className="brand-mark">b</span><span className="brand-name">brightsteps<span>.</span></span></a>
+        <a className="brand footer-brand" href="#top" onClick={() => setActivePage('learn')} aria-label="LTE Learn-to-Earn home"><span className="brand-mark">LTE</span><span className="brand-name">Learn-to-Earn</span><span className="brand-bulb" aria-hidden="true">💡</span></a>
         <p>Learning should feel like a little adventure.</p>
         <span className="footer-note">Local preview · Progress is saved on this device</span>
       </footer>
