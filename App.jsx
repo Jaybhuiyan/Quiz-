@@ -12,6 +12,7 @@ const GIFTS = [500, 1000, 2500];
 const QUIZ_DURATION_SECONDS = 30 * 60;
 const DEFAULT_LEARNING_LEVEL = 'All levels';
 const LEARNING_LEVELS = ['All levels', 'Grades 1–2', 'Grades 3–5', 'Grades 6–8', 'ESL / Adult'];
+const RETAKE_ANYTIME_TOPICS = ['Canadian History', 'US History'];
 
 function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
@@ -147,7 +148,7 @@ function App() {
   }
 
   function startQuiz(item) {
-    if (!profile && guestUsed) {
+    if (!profile && guestUsed && !RETAKE_ANYTIME_TOPICS.includes(item.topic)) {
       setModal('account');
       showNotice('Your guest quiz is complete. Create a free profile to keep learning.');
       return;
@@ -170,7 +171,7 @@ function App() {
     setAnswered(true);
     if (correct) {
       const timeBonus = activeQuiz.secondsPerQuestion
-        ? secondsLeft * 3
+        ? Math.floor((secondsLeft / activeQuiz.secondsPerQuestion) * 90)
         : Math.max(0, 30 - Math.floor((Date.now() - questionStartedAt) / 1000)) * 3;
       setRunScore((score) => score + 100 + timeBonus);
       setCorrectCount((count) => count + 1);
@@ -514,7 +515,7 @@ function App() {
             </div>
             {answered && <div className={wasCorrect ? 'answer-feedback right' : 'answer-feedback wrong'}><strong>{wasCorrect ? <><span className="feedback-celebration" aria-hidden="true">🌟🎉</span> You got it!</> : 'Good try!'}</strong><span>{currentQuestion.explanation}</span></div>}
             {!answered && secondsLeft === 0 && <div className="answer-feedback wrong"><strong>Time’s up!</strong><span>{activeQuiz.secondsPerQuestion ? 'Take a breath, then continue to the next question.' : 'Your quiz time is over. You can finish and see your score.'}</span></div>}
-            <div className="quiz-modal-footer"><span>✦ Correct answers earn points. Quick thinking earns a little extra.</span>{answered || secondsLeft === 0 ? <button className="button button-primary" onClick={continueQuiz}>{secondsLeft === 0 && !activeQuiz.secondsPerQuestion ? 'Finish quiz' : questionIndex === activeQuiz.questions.length - 1 ? 'See my score' : 'Next question'} <span aria-hidden="true">→</span></button> : <button className="button button-primary" onClick={submitAnswer} disabled={selectedChoice === null}>Check answer <span aria-hidden="true">→</span></button>}</div>
+            <div className="quiz-modal-footer"><span>{RETAKE_ANYTIME_TOPICS.includes(activeQuiz.topic) ? '↻ Retake anytime. Your latest score is saved on this device.' : '✦ Correct answers earn points. Quick thinking earns a little extra.'}</span>{answered || secondsLeft === 0 ? <button className="button button-primary" onClick={continueQuiz}>{secondsLeft === 0 && !activeQuiz.secondsPerQuestion ? 'Finish quiz' : questionIndex === activeQuiz.questions.length - 1 ? 'See my score' : 'Next question'} <span aria-hidden="true">→</span></button> : <button className="button button-primary" onClick={submitAnswer} disabled={selectedChoice === null}>Check answer <span aria-hidden="true">→</span></button>}</div>
           </section>
         </div>
       )}
@@ -621,7 +622,7 @@ function ResultModal({ result, onClose, onCreateProfile }) {
         <div className="result-confetti">✦</div><p className="eyebrow">QUIZ COMPLETE</p>
         <h2 id="result-title">Look at you go!</h2><p className="modal-description">{result.title}</p>
         <div className="result-score"><strong>+{result.score}</strong><span>points earned</span></div>
-        <p className="result-message">Every question is a step forward. Ready for another adventure?</p>
+        <p className="result-message">{result.correctAnswers} of {result.totalQuestions} correct. Your latest score is saved on this device. Ready for another adventure?</p>
         {result.learner === 'Guest' && <button className="button button-primary modal-submit" onClick={onCreateProfile}>Save progress with a free profile →</button>}
         <button className={result.learner === 'Guest' ? 'text-button' : 'button button-primary modal-submit'} onClick={onClose}>{result.learner === 'Guest' ? 'Keep exploring' : 'Back to quizzes'} <span aria-hidden="true">→</span></button>
       </section>
@@ -731,7 +732,7 @@ function LearnerDashboard({ learners, attempts }) {
       <div className="studio-heading"><div><p className="eyebrow">CELEBRATE EVERY LITTLE WIN</p><h1>Learner progress <span>✦</span></h1><p>See who’s learning and the points they’ve earned in this local preview.</p></div><div className="studio-badge">Local preview</div></div>
       <div className="studio-warning"><span>ⓘ</span><p>These are profiles created in this browser only. Real instructor/admin access needs a secured ASP.NET account system before launch.</p></div>
       {learners.length === 0 ? <div className="empty-state"><span>🌱</span><h3>Your learner list is growing</h3><p>Create a free learner profile to see it here.</p></div> : <div className="learner-table-wrap"><table className="learner-table"><thead><tr><th>Learner</th><th>Quizzes completed</th><th>Points earned</th><th>Next reward</th></tr></thead><tbody>{learners.map((learner) => { const next = getNextGift(learner.points); return <tr key={learner.id}><td><span className="table-avatar">{learner.name.slice(0, 1).toUpperCase()}</span>{learner.name}</td><td>{learner.quizzesCompleted ?? 0}</td><td><strong>{learner.points.toLocaleString()}</strong></td><td>{next === null ? 'All milestones reached' : `${(next - learner.points).toLocaleString()} pts to go`}</td></tr>; })}</tbody></table></div>}
-      <div className="recent-attempts"><div className="manage-heading"><div><p className="eyebrow">RECENT ACTIVITY</p><h2>Quiz completions</h2></div><span className="manage-count">{attempts.length}</span></div>{attempts.length === 0 ? <p className="muted-copy">Completed quizzes will appear here.</p> : attempts.slice(0, 8).map((attempt, index) => <div className="attempt-row" key={`${attempt.quizId}-${attempt.finishedAt}-${index}`}><span className="attempt-check">✓</span><span><strong>{attempt.learner}</strong><small>{attempt.title}</small></span><b>+{attempt.score} pts</b></div>)}</div>
+      <div className="recent-attempts"><div className="manage-heading"><div><p className="eyebrow">RECENT ACTIVITY</p><h2>Quiz completions</h2></div><span className="manage-count">{attempts.length}</span></div>{attempts.length === 0 ? <p className="muted-copy">Completed quizzes will appear here.</p> : attempts.slice(0, 8).map((attempt, index) => <div className="attempt-row" key={`${attempt.quizId}-${attempt.finishedAt}-${index}`}><span className="attempt-check">✓</span><span><strong>{attempt.learner}</strong><small>{attempt.title} · {attempt.correctAnswers}/{attempt.totalQuestions} correct</small></span><b>+{attempt.score} pts</b></div>)}</div>
     </section>
   );
 }

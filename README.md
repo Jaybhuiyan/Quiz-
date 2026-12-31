@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open the address printed by Vite (normally `http://127.0.0.1:5173`). The preview supports color-coded topic navigation, optional grade-band filters, quiz search, timed quiz play, answer explanations, local points/reward progress, email/password profile screens, and a local teacher studio. Regular quizzes have a 30-minute overall limit; Canadian citizenship practice uses 30 seconds per question. Faster correct answers earn a small time bonus.
+Open the address printed by Vite (normally `http://127.0.0.1:5173`). The preview supports color-coded topic navigation, optional grade-band filters, quiz search, timed quiz play, answer explanations, local points/reward progress, email/password profile screens, and a local teacher studio. Regular quizzes have a 30-minute overall limit; Canadian citizenship reading practice allows 90 seconds per question. History quizzes can be retaken by guests or learners, and the most recent scores are recorded on this device. Faster correct answers earn a small time bonus.
 
 The current React preview saves profiles, the optional learning level, PBKDF2 password verifiers, quiz edits, and points in the browser's local storage. It does not collect a birth date and is not connected to the API's account or persistence endpoints or production authentication. Google/Gmail, Facebook, Snapchat, and X buttons are clearly marked as not connected until OAuth applications and a secure backend are configured. Use made-up names, email addresses, and passwords only.
 

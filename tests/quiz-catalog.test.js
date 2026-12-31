@@ -41,7 +41,7 @@ test('citizenship practice is timed per question and links to the official Canad
   assert.equal(practiceQuizzes.length, 3);
 
   for (const quiz of practiceQuizzes) {
-    assert.equal(quiz.secondsPerQuestion, 30, quiz.title);
+    assert.equal(quiz.secondsPerQuestion, 90, quiz.title);
     assert.ok(quiz.readingPassage.trim(), `${quiz.title} needs a reading passage`);
     assert.ok(quiz.questions.length >= 5, `${quiz.title} needs several practice questions`);
     assert.ok(quiz.sourceLinks.some((source) => source.url.includes('canada.ca')), `${quiz.title} needs an official source`);

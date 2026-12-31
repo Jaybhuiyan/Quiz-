@@ -1908,9 +1908,9 @@
     "topic": "Canadian History",
     "title": "Citizenship Reading: Government",
     "level": "ESL / Adult",
-    "summary": "Original Canada.ca-based practice; 30 seconds per question.",
+    "summary": "Original Canada.ca-based practice; 90 seconds per question.",
     "citizenshipPractice": true,
-    "secondsPerQuestion": 30,
+    "secondsPerQuestion": 90,
     "readingPassage": "Canada is a federal state, a parliamentary democracy, and a constitutional monarchy. At the federal level, Parliament has three parts: the Crown, the Senate, and the House of Commons. Voters elect Members of Parliament in local electoral districts called ridings. Canada has federal, provincial, territorial, and municipal governments, with responsibilities divided by law.",
     "sourceLinks": [
       {
@@ -1990,9 +1990,9 @@
     "topic": "Canadian History",
     "title": "Citizenship Reading: Rights & Duties",
     "level": "ESL / Adult",
-    "summary": "Read about rights and responsibilities; 30 seconds per question.",
+    "summary": "Read about rights and responsibilities; 90 seconds per question.",
     "citizenshipPractice": true,
-    "secondsPerQuestion": 30,
+    "secondsPerQuestion": 90,
     "readingPassage": "Canadian law protects important freedoms, including freedom of conscience and religion, thought and expression, peaceful assembly, and association. Citizenship also comes with responsibilities. These include obeying the law, voting in elections, serving on a jury when called, helping in the community, and protecting Canada's heritage and environment. Canadian citizens aged 18 or older may vote in federal elections.",
     "sourceLinks": [
       {
@@ -2071,9 +2071,9 @@
     "topic": "Canadian History",
     "title": "Citizenship Reading: History & Symbols",
     "level": "ESL / Adult",
-    "summary": "Read a short history passage; 30 seconds per question.",
+    "summary": "Read a short history passage; 90 seconds per question.",
     "citizenshipPractice": true,
-    "secondsPerQuestion": 30,
+    "secondsPerQuestion": 90,
     "readingPassage": "Confederation took effect on July 1, 1867, when Ontario, Quebec, Nova Scotia, and New Brunswick joined as the first four provinces. Ottawa is Canada's national capital. The current red-and-white flag, with its maple leaf, was first raised in 1965. Canada has ten provinces and three territories.",
     "sourceLinks": [
       {
