@@ -18,9 +18,9 @@ npm install
 npm run dev
 ```
 
-Open the address printed by Vite (normally `http://127.0.0.1:5173`). The preview supports color-coded topic navigation, quiz search, timed quiz play, answer explanations, local points/reward progress, email/password profile screens, and a local teacher studio.
+Open the address printed by Vite (normally `http://127.0.0.1:5173`). The preview supports color-coded topic navigation, optional grade-band filters, quiz search, timed quiz play, answer explanations, local points/reward progress, email/password profile screens, and a local teacher studio. Regular quizzes have a 30-minute overall limit; Canadian citizenship practice uses 30 seconds per question. Faster correct answers earn a small time bonus.
 
-The current React preview saves profiles, PBKDF2 password verifiers, quiz edits, and points in the browser's local storage. It is not connected to the API's account or persistence endpoints and is not production authentication. Google/Gmail, Facebook, Snapchat, and X buttons are clearly marked as not connected until OAuth applications and a secure backend are configured. Use made-up names, email addresses, and passwords only.
+The current React preview saves profiles, the optional learning level, PBKDF2 password verifiers, quiz edits, and points in the browser's local storage. It does not collect a birth date and is not connected to the API's account or persistence endpoints or production authentication. Google/Gmail, Facebook, Snapchat, and X buttons are clearly marked as not connected until OAuth applications and a secure backend are configured. Use made-up names, email addresses, and passwords only.
 
 ## Run the ASP.NET Core API
 
@@ -47,7 +47,7 @@ The guest limit is cookie-based and can be reset by clearing browser data; it is
 
 ## Starter content and rewards
 
-The library contains three short, original quizzes in each of 11 subject areas, with three questions per quiz. The answer keys and explanations are included in the shared seed JSON. History, language, grammar, and basic technology questions were checked against standard facts; educators should still review all content for their curriculum before public use. Anime/TV starter quizzes cover general storytelling and animation concepts rather than reproducing show scripts or artwork.
+The library contains 45 original quizzes across 11 subject areas. English grammar and beginner ESL have expanded practice for verb tense and spelling, sentence correction, parts of speech, conjunctions, fragments, and everyday vocabulary. Canadian History includes food and traditions plus three original reading-comprehension citizenship practice quizzes linked to the official Canada.ca *Discover Canada* guide. These short practice quizzes are not official citizenship tests; Canada.ca describes its test as 20 questions in 45 minutes. Canadian history and citizenship answer explanations link to the relevant official guide chapters. The answer keys and explanations are in `content\quizzes.json`; educators should review content for their curriculum before public use. Anime/TV quizzes cover general storytelling and animation concepts rather than reproducing show scripts, characters, or artwork.
 
 Points and gift milestones are illustrative. No paid subscription, payment processing, physical gift fulfillment, or cloud resource is configured.
 

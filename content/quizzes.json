@@ -257,6 +257,12 @@
     "title": "Canada Takes Shape",
     "level": "All ages",
     "summary": "Meet key dates and ideas in Canadian Confederation.",
+    "sourceLinks": [
+      {
+        "label": "Canada.ca: Canada’s history",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html"
+      }
+    ],
     "questions": [
       {
         "prompt": "In which year did Confederation create the Dominion of Canada?",
@@ -299,6 +305,12 @@
     "title": "Places & Peoples",
     "level": "All ages",
     "summary": "Explore Canada’s regions and diverse histories.",
+    "sourceLinks": [
+      {
+        "label": "Canada.ca: Canada’s regions",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-regions.html"
+      }
+    ],
     "questions": [
       {
         "prompt": "What is Canada’s capital city?",
@@ -341,6 +353,16 @@
     "title": "Canada Through Time",
     "level": "All ages",
     "summary": "Connect important milestones with their place in history.",
+    "sourceLinks": [
+      {
+        "label": "Canada.ca: Canada’s history",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html"
+      },
+      {
+        "label": "Canada.ca: Canadian symbols",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadian-symbols.html"
+      }
+    ],
     "questions": [
       {
         "prompt": "Which territory was created in 1999?",
@@ -1382,6 +1404,750 @@
         ],
         "answer": 0,
         "explanation": "A spoiler reveals a story detail viewers may prefer to discover themselves."
+      }
+    ]
+  },
+  {
+    "id": "eng-verb-tenses",
+    "topic": "English · Grades 1–8",
+    "title": "Verb Time Trails",
+    "level": "Grades 3–5",
+    "summary": "Practice present-tense agreement and past-tense spelling.",
+    "questions": [
+      {
+        "prompt": "Which sentence uses the present-tense verb correctly?",
+        "choices": [
+          "Mina carry her books.",
+          "Mina carries her books.",
+          "Mina carried her books tomorrow.",
+          "Mina carrying her books."
+        ],
+        "answer": 1,
+        "explanation": "In the simple present, a singular third-person subject usually takes a verb ending in -s or -es."
+      },
+      {
+        "prompt": "What is the simple past tense of “carry”?",
+        "choices": [
+          "carryed",
+          "carries",
+          "carried",
+          "carrying"
+        ],
+        "answer": 2,
+        "explanation": "For a consonant followed by y, change y to i and add -ed: carry becomes carried."
+      },
+      {
+        "prompt": "Choose the correct spelling: “We ___ our plan carefully.”",
+        "choices": [
+          "planed",
+          "planned",
+          "planing",
+          "plans"
+        ],
+        "answer": 1,
+        "explanation": "In planned, the final consonant is doubled before adding -ed."
+      },
+      {
+        "prompt": "Which sentence describes a regular habit?",
+        "choices": [
+          "Lena read a book last night.",
+          "Lena will read after dinner.",
+          "Lena reads every evening.",
+          "Lena is read a book."
+        ],
+        "answer": 2,
+        "explanation": "The simple present is commonly used for routines and repeated habits."
+      }
+    ]
+  },
+  {
+    "id": "eng-sentence-revisions",
+    "topic": "English · Grades 1–8",
+    "title": "Sentence Fix-It Crew",
+    "level": "Grades 3–5",
+    "summary": "Spot fragments and choose clear, complete sentences.",
+    "questions": [
+      {
+        "prompt": "Which choice is a complete sentence?",
+        "choices": [
+          "After the final bell.",
+          "The class walked to the library.",
+          "Because the sun was shining.",
+          "Near the tall maple tree."
+        ],
+        "answer": 1,
+        "explanation": "This choice has a subject and a verb and expresses a complete thought."
+      },
+      {
+        "prompt": "Which revision fixes the fragment “When the bell rang.”?",
+        "choices": [
+          "When the bell rang, the students packed their bags.",
+          "When the bell rang loudly.",
+          "The bell, when it rang.",
+          "Rang the bell after class."
+        ],
+        "answer": 0,
+        "explanation": "The dependent clause is joined to a main clause that completes the thought."
+      },
+      {
+        "prompt": "Choose the sentence with correct capitalization and end punctuation.",
+        "choices": [
+          "we visited Ottawa on Saturday.",
+          "We visited Ottawa on Saturday.",
+          "We visited ottawa on Saturday",
+          "we visited ottawa on saturday?"
+        ],
+        "answer": 1,
+        "explanation": "A sentence begins with a capital letter, proper names are capitalized, and a statement ends with a period."
+      },
+      {
+        "prompt": "Which sentence corrects “The puppy, who loved to run.”?",
+        "choices": [
+          "The puppy, who loved to run.",
+          "Who loved to run beside us.",
+          "The puppy loved to run beside us.",
+          "Because the puppy loved to run."
+        ],
+        "answer": 2,
+        "explanation": "The corrected version is a complete sentence with a subject, verb, and finished idea."
+      }
+    ]
+  },
+  {
+    "id": "eng-parts-of-speech",
+    "topic": "English · Grades 1–8",
+    "title": "Parts-of-Speech Puzzle",
+    "level": "Grades 3–5",
+    "summary": "Find nouns, pronouns, adjectives, and adverbs in context.",
+    "questions": [
+      {
+        "prompt": "In “The tiny bird sang,” which word is an adjective?",
+        "choices": [
+          "The",
+          "tiny",
+          "bird",
+          "sang"
+        ],
+        "answer": 1,
+        "explanation": "“Tiny” describes the noun “bird,” so it is an adjective."
+      },
+      {
+        "prompt": "In “She carefully folded the map,” which word is an adverb?",
+        "choices": [
+          "She",
+          "folded",
+          "carefully",
+          "map"
+        ],
+        "answer": 2,
+        "explanation": "“Carefully” describes how she folded the map, so it is an adverb."
+      },
+      {
+        "prompt": "Which word is a pronoun in “They planted seeds”?",
+        "choices": [
+          "They",
+          "planted",
+          "seeds",
+          "garden"
+        ],
+        "answer": 0,
+        "explanation": "“They” is a pronoun used in place of a person's name or another noun."
+      },
+      {
+        "prompt": "Which word is a noun in “The lantern glowed”?",
+        "choices": [
+          "The",
+          "lantern",
+          "glowed",
+          "brightly"
+        ],
+        "answer": 1,
+        "explanation": "“Lantern” names a thing, so it is a noun."
+      }
+    ]
+  },
+  {
+    "id": "eng-conjunctions",
+    "topic": "English · Grades 1–8",
+    "title": "Conjunction Linkers",
+    "level": "Grades 6–8",
+    "summary": "Join ideas with because, although, when, and but.",
+    "questions": [
+      {
+        "prompt": "Which sentence uses “because” to explain a reason?",
+        "choices": [
+          "Because the trail was muddy, we wore boots.",
+          "Because the trail was muddy.",
+          "We wore boots, because?",
+          "The muddy trail because boots."
+        ],
+        "answer": 0,
+        "explanation": "The dependent clause gives a reason and is followed by a complete main clause."
+      },
+      {
+        "prompt": "Which sentence correctly joins two contrasting ideas?",
+        "choices": [
+          "I wanted to play but, it started to rain.",
+          "I wanted to play, but it started to rain.",
+          "But I wanted to play it started to rain.",
+          "I wanted, to play but it started to rain."
+        ],
+        "answer": 1,
+        "explanation": "A comma usually comes before “but” when it joins two complete clauses."
+      },
+      {
+        "prompt": "Which sentence uses “although” to show a contrast?",
+        "choices": [
+          "Although the puzzle was tricky, we solved it together.",
+          "Although the puzzle was tricky.",
+          "The puzzle although tricky solved.",
+          "We solved it although together."
+        ],
+        "answer": 0,
+        "explanation": "“Although” introduces a dependent clause that contrasts with the main clause."
+      },
+      {
+        "prompt": "Complete the sentence with the best conjunction: “Please wait here ___ I return.”",
+        "choices": [
+          "when",
+          "or",
+          "but",
+          "so"
+        ],
+        "answer": 0,
+        "explanation": "“When” correctly introduces the time clause “I return.”"
+      }
+    ]
+  },
+  {
+    "id": "linc-everyday-words",
+    "topic": "ESL · TEFL · LINC",
+    "title": "Everyday English Words",
+    "level": "Beginner",
+    "summary": "Learn practical words for shopping, plans, and daily life.",
+    "questions": [
+      {
+        "prompt": "What is a receipt?",
+        "choices": [
+          "A record showing what you bought and paid",
+          "A list of tomorrow’s weather",
+          "A key for a new home",
+          "A ticket for a bus stop"
+        ],
+        "answer": 0,
+        "explanation": "A receipt is a record of a purchase and its cost."
+      },
+      {
+        "prompt": "If you borrow a book, what should you usually do?",
+        "choices": [
+          "Keep it forever without asking.",
+          "Use it and return it to its owner.",
+          "Sell it to a store.",
+          "Write a new title on it."
+        ],
+        "answer": 1,
+        "explanation": "To borrow something is to use it temporarily and give it back."
+      },
+      {
+        "prompt": "What does a schedule help you see?",
+        "choices": [
+          "The times and dates of planned activities",
+          "The price of every food",
+          "The meaning of a new word"
+        ],
+        "answer": 0,
+        "explanation": "A schedule shows when planned activities or events will happen."
+      },
+      {
+        "prompt": "If a room is available, what does that usually mean?",
+        "choices": [
+          "It is ready to be used or booked.",
+          "It is full of people.",
+          "It has no door.",
+          "It is closed forever."
+        ],
+        "answer": 0,
+        "explanation": "Available means ready for use or not already being used."
+      }
+    ]
+  },
+  {
+    "id": "linc-sentence-builder",
+    "topic": "ESL · TEFL · LINC",
+    "title": "Everyday Sentence Builder",
+    "level": "Beginner",
+    "summary": "Practice useful sentence order, questions, and verb forms.",
+    "questions": [
+      {
+        "prompt": "Choose the correct sentence.",
+        "choices": [
+          "She go to class every day.",
+          "She goes to class every day.",
+          "She going to class every day.",
+          "She gone to class every day."
+        ],
+        "answer": 1,
+        "explanation": "In the simple present, “she” takes “goes.”"
+      },
+      {
+        "prompt": "Which sentence asks a question correctly?",
+        "choices": [
+          "Where your brother lives?",
+          "Where does your brother live?",
+          "Where does your brother lives?",
+          "Where live your brother?"
+        ],
+        "answer": 1,
+        "explanation": "Use “does” before the subject and the base verb “live” in this present-tense question."
+      },
+      {
+        "prompt": "Complete the past-tense sentence: “Yesterday, we ___ the museum.”",
+        "choices": [
+          "visit",
+          "visits",
+          "visited",
+          "visiting"
+        ],
+        "answer": 2,
+        "explanation": "“Yesterday” signals the past, and the simple past of “visit” is “visited.”"
+      },
+      {
+        "prompt": "Choose the correct article: “I ate ___ apple with lunch.”",
+        "choices": [
+          "a",
+          "an",
+          "the a",
+          "some an"
+        ],
+        "answer": 1,
+        "explanation": "Use “an” before a vowel sound, as in “an apple.”"
+      }
+    ]
+  },
+  {
+    "id": "college-fragments",
+    "topic": "College Grammar",
+    "title": "Fragments & Complete Thoughts",
+    "level": "College prep",
+    "summary": "Distinguish dependent fragments from complete clauses.",
+    "questions": [
+      {
+        "prompt": "Which choice is a sentence fragment?",
+        "choices": [
+          "The editor reviewed the article.",
+          "Because the article lacked a source.",
+          "Readers asked several questions.",
+          "We added a note."
+        ],
+        "answer": 1,
+        "explanation": "The “because” clause depends on a main clause to complete its thought."
+      },
+      {
+        "prompt": "Which revision turns “While the class was reading.” into a complete sentence?",
+        "choices": [
+          "While the class was reading quietly.",
+          "The class while reading.",
+          "While the class was reading, the lights flickered.",
+          "Was reading while the class."
+        ],
+        "answer": 2,
+        "explanation": "The dependent clause is completed by the independent clause “the lights flickered.”"
+      },
+      {
+        "prompt": "Which group of words is an independent clause?",
+        "choices": [
+          "After the snow stopped",
+          "Although the room was quiet",
+          "The team reviewed the results",
+          "Because the meeting ended"
+        ],
+        "answer": 2,
+        "explanation": "It has a subject and verb and can stand alone as a complete thought."
+      },
+      {
+        "prompt": "Which sentence uses a dependent clause and a main clause correctly?",
+        "choices": [
+          "Although the survey ended, the team reviewed each response.",
+          "Although the survey ended.",
+          "The team although reviewed each response.",
+          "Although, the survey ended the team."
+        ],
+        "answer": 0,
+        "explanation": "The dependent clause begins with “although” and is completed by a main clause."
+      }
+    ]
+  },
+  {
+    "id": "can-food-traditions",
+    "topic": "Canadian History",
+    "title": "Canadian Food & Traditions",
+    "level": "Grades 3–5",
+    "summary": "Explore poutine, maple products, and Canada Day customs.",
+    "sourceLinks": [
+      {
+        "label": "The Canadian Encyclopedia: Poutine",
+        "url": "https://www.thecanadianencyclopedia.ca/en/article/poutine"
+      },
+      {
+        "label": "Canada.ca: Canada Day",
+        "url": "https://www.canada.ca/en/canadian-heritage/campaigns/canada-day.html"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Which dish is traditionally made with fries, cheese curds, and gravy?",
+        "choices": [
+          "Poutine",
+          "Pancakes",
+          "Tourtière",
+          "Butter tarts"
+        ],
+        "answer": 0,
+        "explanation": "Poutine is commonly made with fries, cheese curds, and gravy."
+      },
+      {
+        "prompt": "Maple syrup is made by concentrating sap from which kind of tree?",
+        "choices": [
+          "Maple",
+          "Pine",
+          "Palm",
+          "Cedar"
+        ],
+        "answer": 0,
+        "explanation": "Maple syrup is produced by collecting and concentrating sap from maple trees."
+      },
+      {
+        "prompt": "On what date is Canada Day celebrated?",
+        "choices": [
+          "May 1",
+          "July 1",
+          "October 31",
+          "December 26"
+        ],
+        "answer": 1,
+        "explanation": "Canada Day is celebrated every year on July 1."
+      },
+      {
+        "prompt": "Which statement about Canadian food traditions is most accurate?",
+        "choices": [
+          "Every community eats the same foods.",
+          "Food traditions can vary by region and community.",
+          "Canada has only one traditional dish.",
+          "Recipes never change over time."
+        ],
+        "answer": 1,
+        "explanation": "Canada's food traditions are varied and reflect many regions and communities."
+      }
+    ]
+  },
+  {
+    "id": "can-symbols-traditions",
+    "topic": "Canadian History",
+    "title": "Canadian Symbols & Stories",
+    "level": "Grades 6–8",
+    "summary": "Review the maple leaf, the flag, and key Canadian dates.",
+    "sourceLinks": [
+      {
+        "label": "Canada.ca: Canadian symbols",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadian-symbols.html"
+      },
+      {
+        "label": "Canada.ca: Canada Day",
+        "url": "https://www.canada.ca/en/canadian-heritage/campaigns/canada-day.html"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Which leaf is Canada's best-known national symbol?",
+        "choices": [
+          "Oak leaf",
+          "Maple leaf",
+          "Birch leaf",
+          "Clover leaf"
+        ],
+        "answer": 1,
+        "explanation": "Canada.ca's Discover Canada guide identifies the maple leaf as Canada's best-known symbol."
+      },
+      {
+        "prompt": "In which year was the current Canadian flag first raised?",
+        "choices": [
+          "1867",
+          "1914",
+          "1965",
+          "1982"
+        ],
+        "answer": 2,
+        "explanation": "The current red-and-white Canadian flag was first raised in 1965."
+      },
+      {
+        "prompt": "Which city is Canada's national capital?",
+        "choices": [
+          "Toronto",
+          "Ottawa",
+          "Halifax",
+          "Calgary"
+        ],
+        "answer": 1,
+        "explanation": "Ottawa is Canada's national capital."
+      },
+      {
+        "prompt": "How many provinces and territories does Canada have altogether?",
+        "choices": [
+          "10",
+          "12",
+          "13",
+          "15"
+        ],
+        "answer": 2,
+        "explanation": "Canada has 10 provinces and 3 territories, for 13 in total."
+      }
+    ]
+  },
+  {
+    "id": "citizenship-government",
+    "topic": "Canadian History",
+    "title": "Citizenship Reading: Government",
+    "level": "ESL / Adult",
+    "summary": "Original Canada.ca-based practice; 30 seconds per question.",
+    "citizenshipPractice": true,
+    "secondsPerQuestion": 30,
+    "readingPassage": "Canada is a federal state, a parliamentary democracy, and a constitutional monarchy. At the federal level, Parliament has three parts: the Crown, the Senate, and the House of Commons. Voters elect Members of Parliament in local electoral districts called ridings. Canada has federal, provincial, territorial, and municipal governments, with responsibilities divided by law.",
+    "sourceLinks": [
+      {
+        "label": "Canada.ca: official citizenship study guide",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html"
+      },
+      {
+        "label": "Discover Canada: how government works",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/how-canadians-govern-themselves.html"
+      },
+      {
+        "label": "Canada.ca: official test format",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/test/study.html"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Which three descriptions match Canada's system of government?",
+        "choices": [
+          "Federal state, parliamentary democracy, constitutional monarchy",
+          "City-state, direct democracy, republic",
+          "Confederation of independent kingdoms",
+          "Military government, monarchy, city-state"
+        ],
+        "answer": 0,
+        "explanation": "The Discover Canada guide describes Canada as a federal state, parliamentary democracy, and constitutional monarchy."
+      },
+      {
+        "prompt": "What are the three parts of Canada's federal Parliament?",
+        "choices": [
+          "The Crown, the Senate, and the House of Commons",
+          "The Prime Minister, the courts, and the provinces",
+          "The police, the Cabinet, and city councils",
+          "The provinces, the territories, and the municipalities"
+        ],
+        "answer": 0,
+        "explanation": "Parliament has three parts: the Crown, Senate, and House of Commons."
+      },
+      {
+        "prompt": "How are Members of Parliament chosen?",
+        "choices": [
+          "They are elected by voters in their ridings.",
+          "They are appointed by city councils.",
+          "They are selected by the courts.",
+          "They are chosen by school boards."
+        ],
+        "answer": 0,
+        "explanation": "Voters elect Members of Parliament to represent their local ridings."
+      },
+      {
+        "prompt": "Which is an example of a federal responsibility?",
+        "choices": [
+          "National defence",
+          "A neighbourhood playground",
+          "A local library schedule",
+          "A city sidewalk repair"
+        ],
+        "answer": 0,
+        "explanation": "The federal government is responsible for national matters such as defence."
+      },
+      {
+        "prompt": "Which list names the levels of government described in the passage?",
+        "choices": [
+          "Federal, provincial, territorial, and municipal",
+          "Federal, school, and international",
+          "National, county, and royal",
+          "Municipal, classroom, and judicial",
+          "Federal and city only"
+        ],
+        "answer": 0,
+        "explanation": "Canada has federal, provincial, territorial, and municipal governments."
+      }
+    ]
+  },
+  {
+    "id": "citizenship-rights",
+    "topic": "Canadian History",
+    "title": "Citizenship Reading: Rights & Duties",
+    "level": "ESL / Adult",
+    "summary": "Read about rights and responsibilities; 30 seconds per question.",
+    "citizenshipPractice": true,
+    "secondsPerQuestion": 30,
+    "readingPassage": "Canadian law protects important freedoms, including freedom of conscience and religion, thought and expression, peaceful assembly, and association. Citizenship also comes with responsibilities. These include obeying the law, voting in elections, serving on a jury when called, helping in the community, and protecting Canada's heritage and environment. Canadian citizens aged 18 or older may vote in federal elections.",
+    "sourceLinks": [
+      {
+        "label": "Canada.ca: official citizenship study guide",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html"
+      },
+      {
+        "label": "Discover Canada: rights and responsibilities",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/rights-resonsibilities-citizenship.html"
+      },
+      {
+        "label": "Discover Canada: federal elections",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/federal-elections.html"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Which is one of the freedoms described in the passage?",
+        "choices": [
+          "Freedom of peaceful assembly",
+          "Freedom to ignore every law",
+          "Freedom to avoid all jury requests",
+          "Freedom to vote more than once"
+        ],
+        "answer": 0,
+        "explanation": "Freedom of peaceful assembly is one of the fundamental freedoms described in the guide."
+      },
+      {
+        "prompt": "What should a person do when called for jury service?",
+        "choices": [
+          "Serve on the jury as required by law.",
+          "Choose the verdict before the trial.",
+          "Ask a witness to decide instead.",
+          "Ignore the summons automatically."
+        ],
+        "answer": 0,
+        "explanation": "Serving on a jury when called is a citizenship responsibility and a legal duty."
+      },
+      {
+        "prompt": "Which action is a citizenship responsibility?",
+        "choices": [
+          "Obeying the law",
+          "Skipping every election",
+          "Damaging public spaces",
+          "Preventing others from volunteering"
+        ],
+        "answer": 0,
+        "explanation": "Obeying the law is one of the responsibilities described in Discover Canada."
+      },
+      {
+        "prompt": "Who may vote in a Canadian federal election, according to the passage?",
+        "choices": [
+          "Canadian citizens aged 18 or older",
+          "Anyone visiting Canada",
+          "Only people who own a home",
+          "Only people who work for the government"
+        ],
+        "answer": 0,
+        "explanation": "Canadian citizens aged 18 or older may vote in federal elections, subject to election rules."
+      },
+      {
+        "prompt": "Which activity helps protect Canada's heritage and environment?",
+        "choices": [
+          "Reducing waste and caring for shared places",
+          "Leaving litter in a park",
+          "Damaging a historic building",
+          "Wasting clean water on purpose"
+        ],
+        "answer": 0,
+        "explanation": "The guide describes protecting heritage and the environment as a shared responsibility."
+      }
+    ]
+  },
+  {
+    "id": "citizenship-history",
+    "topic": "Canadian History",
+    "title": "Citizenship Reading: History & Symbols",
+    "level": "ESL / Adult",
+    "summary": "Read a short history passage; 30 seconds per question.",
+    "citizenshipPractice": true,
+    "secondsPerQuestion": 30,
+    "readingPassage": "Confederation took effect on July 1, 1867, when Ontario, Quebec, Nova Scotia, and New Brunswick joined as the first four provinces. Ottawa is Canada's national capital. The current red-and-white flag, with its maple leaf, was first raised in 1965. Canada has ten provinces and three territories.",
+    "sourceLinks": [
+      {
+        "label": "Canada.ca: official citizenship study guide",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada.html"
+      },
+      {
+        "label": "Discover Canada: Canada’s history",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html"
+      },
+      {
+        "label": "Discover Canada: Canadian symbols",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadian-symbols.html"
+      },
+      {
+        "label": "Discover Canada: Canada’s regions",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-regions.html"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "In which year did Confederation take effect?",
+        "choices": [
+          "1608",
+          "1759",
+          "1867",
+          "1965"
+        ],
+        "answer": 2,
+        "explanation": "Confederation took effect in 1867."
+      },
+      {
+        "prompt": "Which provinces were the first four at Confederation?",
+        "choices": [
+          "Ontario, Quebec, Nova Scotia, and New Brunswick",
+          "Alberta, British Columbia, Manitoba, and Yukon",
+          "Quebec, Ontario, Alberta, and Newfoundland",
+          "Nova Scotia, Nunavut, Yukon, and Manitoba"
+        ],
+        "answer": 0,
+        "explanation": "Ontario, Quebec, Nova Scotia, and New Brunswick joined at Confederation in 1867."
+      },
+      {
+        "prompt": "What is Canada's national capital?",
+        "choices": [
+          "Toronto",
+          "Ottawa",
+          "Montreal",
+          "Winnipeg"
+        ],
+        "answer": 1,
+        "explanation": "Ottawa is Canada's national capital."
+      },
+      {
+        "prompt": "What is the central image on Canada's current flag?",
+        "choices": [
+          "A maple leaf",
+          "A polar bear",
+          "A beaver",
+          "A mountain"
+        ],
+        "answer": 0,
+        "explanation": "The current Canadian flag has a red maple leaf on a white field between red bars."
+      },
+      {
+        "prompt": "How many territories does Canada have?",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "10"
+        ],
+        "answer": 2,
+        "explanation": "Canada has three territories: Yukon, the Northwest Territories, and Nunavut."
       }
     ]
   }

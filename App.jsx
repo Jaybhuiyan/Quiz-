@@ -9,6 +9,25 @@ const CUSTOM_KEY = 'brightsteps.customQuizzes';
 const HIDDEN_KEY = 'brightsteps.hiddenQuizzes';
 const GUEST_KEY = 'brightsteps.guestUsed';
 const GIFTS = [500, 1000, 2500];
+const QUIZ_DURATION_SECONDS = 30 * 60;
+const DEFAULT_LEARNING_LEVEL = 'All levels';
+const LEARNING_LEVELS = ['All levels', 'Grades 1–2', 'Grades 3–5', 'Grades 6–8', 'ESL / Adult'];
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+  return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
+}
+
+function matchesLearningLevel(quiz, level) {
+  if (level === DEFAULT_LEARNING_LEVEL || quiz.level === 'All ages') return true;
+  if (level === 'ESL / Adult') {
+    return quiz.citizenshipPractice === true
+      || (['ESL · TEFL · LINC', 'College Grammar'].includes(quiz.topic)
+        && ['Beginner', 'Intermediate', 'College prep', 'ESL / Adult'].includes(quiz.level));
+  }
+  return quiz.level === level;
+}
 
 function readStorage(key, fallback) {
   try {
@@ -60,6 +79,7 @@ function getNextGift(points) {
 function App() {
   const [activePage, setActivePage] = useState('learn');
   const [profile, setProfile] = useState(() => readStorage(PROFILE_KEY, null));
+  const [levelFilter, setLevelFilter] = useState(() => readStorage(PROFILE_KEY, null)?.learningLevel ?? DEFAULT_LEARNING_LEVEL);
   const [learners, setLearners] = useState(() => readStorage(LEARNERS_KEY, []));
   const [credentials, setCredentials] = useState(() => readStorage(CREDENTIALS_KEY, []));
   const [attempts, setAttempts] = useState(() => readStorage(ATTEMPTS_KEY, []));
@@ -76,7 +96,8 @@ function App() {
   const [selectedChoice, setSelectedChoice] = useState(null);
   const [answered, setAnswered] = useState(false);
   const [wasCorrect, setWasCorrect] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(20);
+  const [secondsLeft, setSecondsLeft] = useState(QUIZ_DURATION_SECONDS);
+  const [questionStartedAt, setQuestionStartedAt] = useState(0);
   const [runScore, setRunScore] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [notice, setNotice] = useState('');
@@ -109,10 +130,11 @@ function App() {
     const searchTerm = search.trim().toLowerCase();
     return quizzes.filter((item) => {
       const matchesTopic = topicFilter === 'All topics' || item.topic === topicFilter;
+      const matchesLevel = matchesLearningLevel(item, levelFilter);
       const matchesSearch = !searchTerm || `${item.title} ${item.topic} ${item.summary}`.toLowerCase().includes(searchTerm);
-      return matchesTopic && matchesSearch && item.isPublished !== false;
+      return matchesTopic && matchesLevel && matchesSearch && item.isPublished !== false;
     });
-  }, [quizzes, search, topicFilter]);
+  }, [levelFilter, quizzes, search, topicFilter]);
   const visibleQuizzes = showAllQuizzes ? matchingQuizzes : matchingQuizzes.slice(0, 6);
 
   const points = profile?.points ?? 0;
@@ -135,7 +157,8 @@ function App() {
     setQuestionIndex(0);
     setSelectedChoice(null);
     setAnswered(false);
-    setSecondsLeft(20);
+    setSecondsLeft(item.secondsPerQuestion ?? item.durationSeconds ?? QUIZ_DURATION_SECONDS);
+    setQuestionStartedAt(Date.now());
     setRunScore(0);
     setCorrectCount(0);
   }
@@ -146,20 +169,15 @@ function App() {
     setWasCorrect(correct);
     setAnswered(true);
     if (correct) {
-      setRunScore((score) => score + 100 + secondsLeft * 3);
+      const timeBonus = activeQuiz.secondsPerQuestion
+        ? secondsLeft * 3
+        : Math.max(0, 30 - Math.floor((Date.now() - questionStartedAt) / 1000)) * 3;
+      setRunScore((score) => score + 100 + timeBonus);
       setCorrectCount((count) => count + 1);
     }
   }
 
-  function continueQuiz() {
-    if (questionIndex < activeQuiz.questions.length - 1) {
-      setQuestionIndex((index) => index + 1);
-      setSelectedChoice(null);
-      setAnswered(false);
-      setSecondsLeft(20);
-      return;
-    }
-
+  function finishQuiz() {
     const result = {
       quizId: activeQuiz.id,
       title: activeQuiz.title,
@@ -187,7 +205,35 @@ function App() {
     setModal('result');
   }
 
-  async function createProfile(name, email, password) {
+  function continueQuiz() {
+    if (secondsLeft === 0 && !activeQuiz.secondsPerQuestion) {
+      finishQuiz();
+      return;
+    }
+    if (questionIndex < activeQuiz.questions.length - 1) {
+      setQuestionIndex((index) => index + 1);
+      setSelectedChoice(null);
+      setAnswered(false);
+      if (activeQuiz.secondsPerQuestion) setSecondsLeft(activeQuiz.secondsPerQuestion);
+      setQuestionStartedAt(Date.now());
+      return;
+    }
+
+    finishQuiz();
+  }
+
+  function updateLearningLevel(level) {
+    setLevelFilter(level);
+    setShowAllQuizzes(false);
+    if (profile) {
+      setProfile((current) => ({ ...current, learningLevel: level }));
+      setLearners((current) => current.map((learner) => (
+        learner.id === profile.id ? { ...learner, learningLevel: level } : learner
+      )));
+    }
+  }
+
+  async function createProfile(name, email, password, learningLevel) {
     const cleanName = name.trim();
     if (cleanName.length < 2) {
       showNotice('Choose a name with at least two characters.');
@@ -207,11 +253,12 @@ function App() {
       return false;
     }
 
-    const learner = { id: crypto.randomUUID(), name: cleanName, email: cleanEmail, points: 0, quizzesCompleted: 0 };
+    const learner = { id: crypto.randomUUID(), name: cleanName, email: cleanEmail, learningLevel, points: 0, quizzesCompleted: 0 };
     const verifier = await createPasswordVerifier(password);
     setLearners((current) => [learner, ...current]);
     setCredentials((current) => [{ learnerId: learner.id, email: cleanEmail, ...verifier }, ...current]);
     setProfile(learner);
+    setLevelFilter(learningLevel);
     setModal('');
     showNotice(`Your local preview account is ready, ${cleanName}!`);
     return true;
@@ -235,6 +282,7 @@ function App() {
       return false;
     }
     setProfile(learner);
+    setLevelFilter(learner.learningLevel ?? DEFAULT_LEARNING_LEVEL);
     setModal('');
     showNotice(`Welcome back, ${learner.name}!`);
     return true;
@@ -251,6 +299,7 @@ function App() {
 
   function signOut() {
     setProfile(null);
+    setLevelFilter(DEFAULT_LEARNING_LEVEL);
     setActivePage('learn');
     showNotice('You are signed out. Your guest quiz is still available if unused.');
   }
@@ -366,7 +415,10 @@ function App() {
             <section className="content-section" id="quiz-library">
               <div className="section-heading">
                 <div><p className="eyebrow">YOUR CURIOSITY, YOUR WAY</p><h2>What sounds fun today?</h2></div>
-                <div className="quiz-search"><span aria-hidden="true">⌕</span><input aria-label="Search quizzes" placeholder="Search quizzes..." value={search} onChange={(event) => setSearch(event.target.value)} /></div>
+                <div className="quiz-tools">
+                  <label className="level-filter"><span>Level</span><select aria-label="Filter quizzes by learning level" value={levelFilter} onChange={(event) => updateLearningLevel(event.target.value)}>{LEARNING_LEVELS.map((level) => <option key={level}>{level}</option>)}</select></label>
+                  <div className="quiz-search"><span aria-hidden="true">⌕</span><input aria-label="Search quizzes" placeholder="Search quizzes..." value={search} onChange={(event) => setSearch(event.target.value)} /></div>
+                </div>
               </div>
               <div className="library-layout">
                 <aside className="topic-sidebar" aria-label="Browse quiz topics">
@@ -402,7 +454,7 @@ function App() {
                       </article>
                     ))}
                   </div>
-                  {matchingQuizzes.length === 0 && <div className="empty-state"><span>🔎</span><h3>No quizzes found</h3><p>Try a different search or subject.</p></div>}
+                  {matchingQuizzes.length === 0 && <div className="empty-state"><span>🔎</span><h3>No quizzes found</h3><p>Try another search, subject, or learning level.</p></div>}
                   {matchingQuizzes.length > 6 && <button className="show-more-button" onClick={() => setShowAllQuizzes((value) => !value)}>{showAllQuizzes ? 'Show fewer quizzes' : `Show all ${matchingQuizzes.length} quizzes`} <span aria-hidden="true">{showAllQuizzes ? '↑' : '↓'}</span></button>}
                 </div>
               </div>
@@ -439,13 +491,20 @@ function App() {
           <section className="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="question-title">
             <div className="quiz-modal-header"><span className="quiz-topic">{activeQuiz.topic}</span><button className="icon-button" onClick={closeQuiz} aria-label="Close quiz">×</button></div>
             <div className="quiz-progress-line"><span style={{ width: `${((questionIndex + 1) / activeQuiz.questions.length) * 100}%` }} /></div>
-            <div className="question-meta"><span>QUESTION {questionIndex + 1} OF {activeQuiz.questions.length}</span><span className={secondsLeft <= 5 ? 'timer urgent' : 'timer'}>◷ {secondsLeft}s</span></div>
+            <div className="question-meta"><span>QUESTION {questionIndex + 1} OF {activeQuiz.questions.length}</span><span className={`timer${secondsLeft <= (activeQuiz.secondsPerQuestion ?? 60) ? ' urgent' : ''}`}>◷ {activeQuiz.secondsPerQuestion ? `${secondsLeft}s · this question` : `${formatTime(secondsLeft)} · quiz time`}</span></div>
+            {(activeQuiz.readingPassage || activeQuiz.sourceLinks?.length > 0) && <section className="reading-passage" aria-label={activeQuiz.readingPassage ? 'Reading passage and sources' : 'Learning sources'}>
+              <h3>{activeQuiz.readingPassage ? 'Read this first' : 'Learning sources'}</h3>
+              {activeQuiz.readingPassage && <p>{activeQuiz.readingPassage}</p>}
+              {activeQuiz.citizenshipPractice && <p className="practice-note">Original practice based on the official guide—not an official test. Canada.ca’s citizenship test has 20 questions and a 45-minute limit.</p>}
+              {activeQuiz.sourceLinks?.map((source) => <a href={source.url} target="_blank" rel="noreferrer" key={source.url}>{source.label} ↗</a>)}
+              {activeQuiz.sourceUrl && <a href={activeQuiz.sourceUrl} target="_blank" rel="noreferrer">{activeQuiz.sourceLabel ?? 'Open the study source'} ↗</a>}
+            </section>}
             <h2 id="question-title">{currentQuestion.prompt}</h2>
             <div className="answer-list">
               {currentQuestion.choices.map((choice, index) => (
                 <button
                   key={choice}
-                  className={`answer-option${selectedChoice === index ? ' selected' : ''}${answered && index === currentQuestion.answer ? ' correct' : ''}${answered && selectedChoice === index && !wasCorrect ? ' incorrect' : ''}`}
+                  className={`answer-option answer-option-${index % 5}${selectedChoice === index ? ' selected' : ''}${answered && index === currentQuestion.answer ? ' correct' : ''}${answered && selectedChoice === index && !wasCorrect ? ' incorrect' : ''}`}
                   onClick={() => !answered && secondsLeft > 0 && setSelectedChoice(index)}
                   disabled={answered || secondsLeft === 0}
                 >
@@ -453,9 +512,9 @@ function App() {
                 </button>
               ))}
             </div>
-            {answered && <div className={wasCorrect ? 'answer-feedback right' : 'answer-feedback wrong'}><strong>{wasCorrect ? 'You got it!' : 'Good try!'}</strong><span>{currentQuestion.explanation}</span></div>}
-            {!answered && secondsLeft === 0 && <div className="answer-feedback wrong"><strong>Time’s up!</strong><span>Take a breath, then continue to the next question.</span></div>}
-            <div className="quiz-modal-footer"><span>✦ Correct answers earn points. Quick thinking earns a little extra.</span>{answered || secondsLeft === 0 ? <button className="button button-primary" onClick={continueQuiz}>{questionIndex === activeQuiz.questions.length - 1 ? 'See my score' : 'Next question'} <span aria-hidden="true">→</span></button> : <button className="button button-primary" onClick={submitAnswer} disabled={selectedChoice === null}>Check answer <span aria-hidden="true">→</span></button>}</div>
+            {answered && <div className={wasCorrect ? 'answer-feedback right' : 'answer-feedback wrong'}><strong>{wasCorrect ? <><span className="feedback-celebration" aria-hidden="true">🌟🎉</span> You got it!</> : 'Good try!'}</strong><span>{currentQuestion.explanation}</span></div>}
+            {!answered && secondsLeft === 0 && <div className="answer-feedback wrong"><strong>Time’s up!</strong><span>{activeQuiz.secondsPerQuestion ? 'Take a breath, then continue to the next question.' : 'Your quiz time is over. You can finish and see your score.'}</span></div>}
+            <div className="quiz-modal-footer"><span>✦ Correct answers earn points. Quick thinking earns a little extra.</span>{answered || secondsLeft === 0 ? <button className="button button-primary" onClick={continueQuiz}>{secondsLeft === 0 && !activeQuiz.secondsPerQuestion ? 'Finish quiz' : questionIndex === activeQuiz.questions.length - 1 ? 'See my score' : 'Next question'} <span aria-hidden="true">→</span></button> : <button className="button button-primary" onClick={submitAnswer} disabled={selectedChoice === null}>Check answer <span aria-hidden="true">→</span></button>}</div>
           </section>
         </div>
       )}
@@ -472,6 +531,7 @@ function ProfileModal({ learners, onClose, onCreate, onSignIn, onProviderClick }
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [learningLevel, setLearningLevel] = useState(DEFAULT_LEARNING_LEVEL);
   const [errorMessage, setErrorMessage] = useState('');
   const isSignup = mode === 'signup';
 
@@ -485,7 +545,7 @@ function ProfileModal({ learners, onClose, onCreate, onSignIn, onProviderClick }
 
     try {
       const succeeded = isSignup
-        ? await onCreate(name, email, password)
+        ? await onCreate(name, email, password, learningLevel)
         : await onSignIn(email, password);
       if (succeeded) {
         setPassword('');
@@ -506,7 +566,7 @@ function ProfileModal({ learners, onClose, onCreate, onSignIn, onProviderClick }
       <section className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
         <button className="icon-button modal-close" onClick={onClose} aria-label="Close">×</button>
         <div className="account-illustration">✦</div>
-        <p className="eyebrow">YOUR BRIGHTSTEPS PROFILE</p>
+        <p className="eyebrow">YOUR LTE LEARN-TO-EARN PROFILE</p>
         <h2 id="account-title">{isSignup ? 'Let’s get you started!' : 'Welcome back!'}</h2>
         <p className="modal-description">{isSignup ? 'Create a free profile to save points and open every quiz.' : 'Sign in to pick up where you left off.'}</p>
         <div className="auth-tabs" role="tablist" aria-label="Account options">
@@ -533,6 +593,9 @@ function ProfileModal({ learners, onClose, onCreate, onSignIn, onProviderClick }
           {isSignup && <>
             <label className="field-label" htmlFor="learner-name">Name or nickname</label>
             <input id="learner-name" className="field-input" value={name} onChange={(event) => setName(event.target.value)} placeholder="What should we call you?" maxLength="32" autoComplete="nickname" required />
+            <label className="field-label" htmlFor="learner-level">Learning level <span>(optional)</span></label>
+            <select id="learner-level" className="field-input" value={learningLevel} onChange={(event) => setLearningLevel(event.target.value)}>{LEARNING_LEVELS.map((level) => <option key={level}>{level}</option>)}</select>
+            <p className="field-help">Choose a grade band for age-appropriate suggestions. No birth date is collected.</p>
           </>}
           <label className="field-label" htmlFor="learner-email">Email address</label>
           <input id="learner-email" className="field-input" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" maxLength="254" required />
@@ -545,7 +608,7 @@ function ProfileModal({ learners, onClose, onCreate, onSignIn, onProviderClick }
           {errorMessage && <p className="auth-error" role="alert">{errorMessage}</p>}
           <button className="button button-primary modal-submit" type="submit">{isSignup ? 'Create free account' : 'Sign in'} <span aria-hidden="true">→</span></button>
         </form>
-        <p className="privacy-note">Preview only: accounts and progress stay in this browser. Don’t use a real password or a child’s personal email here. Social sign-in needs secure provider setup before launch.</p>
+        <p className="privacy-note">Preview only: accounts and progress stay in this browser. Don’t use a real password or a child’s personal email here. Grade band is optional; no birth date is collected. Social sign-in needs secure provider setup before launch.</p>
       </section>
     </div>
   );
@@ -611,6 +674,7 @@ function TeacherStudio({ quizzes, customQuizzes, editingQuiz, onEdit, onDelete, 
     }));
     if (savedQuestions.some((item) => !item.prompt || item.choices.some((choice) => !choice))) return;
     const item = {
+      ...(editingQuiz ?? {}),
       id: editingQuiz?.id ?? `teacher-${crypto.randomUUID()}`,
       topic,
       title: title.trim(),
